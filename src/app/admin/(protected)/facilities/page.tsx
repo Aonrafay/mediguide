@@ -195,6 +195,13 @@ export default async function FacilitiesPage({
             <td className="px-4 py-3">{facility.isVerified ? "✅" : "⬜"}</td>
             <td className="px-4 py-3">
               <div className="flex items-center gap-3">
+                <Link
+                  href={`/admin/facilities/${facility.id}/bookings`}
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-teal-700 transition hover:bg-teal-50"
+                  title="View this facility's bookings"
+                >
+                  📋 Bookings
+                </Link>
                 <EntityDialog
                   title={`Edit ${facility.name}`}
                   action={saveFacility}

@@ -58,6 +58,10 @@ export const en: Record<string, string> = {
   "facility.verified": "✓ Verified",
   "facility.photos": "Photos",
   "facility.noDoctors": "No doctors listed at this facility yet.",
+  "facility.bookTitle": "Book an Appointment",
+  "facility.bookSub": "Book with a doctor at {name} — in-person or by video.",
+  "facility.bookAvailability": "{dow}",
+  "facility.bookBtn": "Book appointment",
 
   // Doctor page
   "doctor.exp": "{n} years experience",

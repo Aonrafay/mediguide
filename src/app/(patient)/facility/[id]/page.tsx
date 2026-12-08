@@ -2,11 +2,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { DoctorCard } from "@/components/patient/cards";
+import { WEEKDAYS } from "@/lib/constants";
 import { db } from "@/lib/db";
 import { flagEmoji, parseJsonArray, slugify } from "@/lib/slugs";
 import { getI18n, loadContentTranslator } from "@/lib/i18n/server";
 
 export const instant = false;
+
+/** Short label like "Mon 09:00–17:00" for a doctor's availability windows. */
+function doctorAvailabilityLabel(
+  availability: Array<{ dayOfWeek: number; startTime: string; endTime: string }>
+) {
+  if (availability.length === 0) return "No published timings";
+  const first = availability[0];
+  return `${WEEKDAYS[first.dayOfWeek].slice(0, 3)} ${first.startTime}–${first.endTime}`;
+}
 
 type Props = PageProps<"/facility/[id]">;
 
@@ -40,6 +50,7 @@ export default async function FacilityPage({ params }: Props) {
         orderBy: [{ rating: "desc" }, { name: "asc" }],
         include: {
           specialty: true,
+          availability: { where: { isActive: true } },
           facility: { include: { city: { include: { country: true } } } },
         },
       },
@@ -107,6 +118,49 @@ export default async function FacilityPage({ params }: Props) {
               <p className="mt-2 leading-relaxed text-slate-600">{description}</p>
             </section>
           )}
+
+          {/* Quick booking section */}
+          <section>
+            <h2 className="text-xl font-bold text-slate-900">
+              {t("facility.bookTitle")}
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              {t("facility.bookSub", { name: facilityName })}
+            </p>
+            <div className="mt-4 space-y-3">
+              {facility.doctors.length > 0 ? (
+                facility.doctors.map((doctor) => (
+                  <div
+                    key={doctor.id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-nowrap"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className="font-semibold text-slate-900">
+                        {doctor.name}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {doctor.specialty.icon}{" "}
+                        {tr("Specialty", doctor.specialtyId, "name", doctor.specialty.name)}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-400">
+                        📅 {t("facility.bookAvailability", {
+                          dow: doctorAvailabilityLabel(doctor.availability),
+                        })}
+                      </p>
+                    </div>
+                    <Link
+                      href={`/book/${doctor.id}`}
+                      className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-700 whitespace-nowrap"
+                    >
+                      {t("facility.bookBtn")}
+                    </Link>
+                  </div>
+                ))
+              ) : (
+                <p className="text-slate-400">{t("facility.noDoctors")}</p>
+              )}
+            </div>
+          </section>
 
           <section>
             <h2 className="text-xl font-bold text-slate-900">
