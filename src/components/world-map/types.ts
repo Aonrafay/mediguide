@@ -12,6 +12,14 @@ export type MapFacility = {
   doctorsLabel: string;
 };
 
+/** Facility pin drawn on the focused globe (spread around its city centre). */
+export type MapFacilityMarker = {
+  id: string;
+  name: string;
+  lat: number;
+  lng: number;
+};
+
 export type MapCity = {
   id: string;
   name: string;

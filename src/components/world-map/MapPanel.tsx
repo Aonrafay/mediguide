@@ -1,81 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 
 import type { MapCountry, WorldMapLabels } from "./types";
-
-/* ----------------------------- User location ------------------------------ */
-
-type UserLocation =
-  | { status: "idle" | "asking" | "denied" | "unavailable"; lat: null; lng: null }
-  | { status: "ready"; lat: number; lng: number };
-
-/**
- * Asks for the browser's geolocation once a city is selected. Fails silently
- * to `denied` / `unavailable` so the panel keeps working without it.
- */
-function useUserLocation(active: boolean): UserLocation {
-  const [location, setLocation] = useState<UserLocation>({
-    status: "idle",
-    lat: null,
-    lng: null,
-  });
-
-  useEffect(() => {
-    if (!active || location.status !== "idle") return;
-    if (typeof navigator === "undefined" || !navigator.geolocation) {
-      setLocation({ status: "unavailable", lat: null, lng: null });
-      return;
-    }
-    setLocation((prev) => (prev.status === "idle" ? { ...prev, status: "asking" } : prev));
-    navigator.geolocation.getCurrentPosition(
-      (position) =>
-        setLocation({
-          status: "ready",
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
-        }),
-      (error) =>
-        setLocation({
-          status: error.code === error.PERMISSION_DENIED ? "denied" : "unavailable",
-          lat: null,
-          lng: null,
-        }),
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 600_000 }
-    );
-  }, [active, location.status]);
-
-  return location;
-}
-
-/** Great-circle (haversine) distance in kilometres. */
-function haversineKm(
-  from: { lat: number; lng: number },
-  to: { lat: number; lng: number }
-): number {
-  const toRad = (deg: number) => (deg * Math.PI) / 180;
-  const dLat = toRad(to.lat - from.lat);
-  const dLng = toRad(to.lng - from.lng);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(from.lat)) * Math.cos(toRad(to.lat)) * Math.sin(dLng / 2) ** 2;
-  return 2 * 6371 * Math.asin(Math.sqrt(a));
-}
-
-function formatKm(km: number): string {
-  if (km < 10) return km.toFixed(1);
-  if (km < 100) return km.toFixed(0);
-  return Math.round(km / 5) * 5 < 1000
-    ? String(Math.round(km / 5) * 5)
-    : String(Math.round(km / 50) * 50);
-}
 
 type Props = {
   countries: MapCountry[];
   labels: WorldMapLabels;
   selectedCode: string | null;
   selectedCityId: string | null;
+  /** Pre-formatted "≈ X km from you" label for the selected city, or null. */
+  distanceLabel: string | null;
+  locationStatus: "idle" | "asking" | "ready" | "denied" | "unavailable";
   onSelectCountry: (code: string) => void;
   onSelectCity: (id: string) => void;
   onBackToCountry: () => void;
@@ -94,6 +30,8 @@ export default function MapPanel({
   labels,
   selectedCode,
   selectedCityId,
+  distanceLabel,
+  locationStatus,
   onSelectCountry,
   onSelectCity,
   onBackToCountry,
@@ -101,17 +39,6 @@ export default function MapPanel({
 }: Props) {
   const country = countries.find((entry) => entry.code === selectedCode) ?? null;
   const city = country?.cities.find((entry) => entry.id === selectedCityId) ?? null;
-
-  // Resolve the visitor's location once they drill into a city so each
-  // facility card can show how far away it is.
-  const location = useUserLocation(city != null);
-  const distanceLabel =
-    city && location.status === "ready"
-      ? labels.distanceKm.replace(
-          "{n}",
-          formatKm(haversineKm(location, { lat: city.lat, lng: city.lng }))
-        )
-      : null;
 
   return (
     <aside className="flex flex-col rounded-3xl border border-gray-bg bg-white p-5 sm:p-6 lg:max-h-[560px] lg:overflow-y-auto">
@@ -239,7 +166,7 @@ export default function MapPanel({
                         📍 {distanceLabel}
                       </span>
                     )}
-                    {!distanceLabel && location.status === "asking" && (
+                    {!distanceLabel && locationStatus === "asking" && (
                       <span className="block text-xs text-navy/45">
                         {labels.distanceMeasuring}
                       </span>

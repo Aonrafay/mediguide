@@ -66,3 +66,24 @@ export function latLngToVector3(
     radius * Math.sin(phi) * Math.sin(theta),
   ];
 }
+
+/**
+ * Spread `count` points in a small ring around a centre coordinate.
+ * Facilities in the same city share the city's coordinates in the DB, so this
+ * gives each one its own clickable spot on the map instead of stacking them.
+ */
+export function spreadAround(
+  center: LatLng,
+  count: number,
+  index: number,
+  radiusDeg = 0.28
+): LatLng {
+  if (count <= 1) return center;
+  const angle = (2 * Math.PI * index) / count;
+  return {
+    lat: center.lat + radiusDeg * Math.cos(angle),
+    lng:
+      center.lng +
+      (radiusDeg * Math.sin(angle)) / Math.max(0.2, Math.cos(center.lat * DEG)),
+  };
+}

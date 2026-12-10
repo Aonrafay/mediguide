@@ -1,12 +1,12 @@
 "use client";
 
-import { OrbitControls } from "@react-three/drei";
+import { Line, OrbitControls } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 import { latLngToVector3 } from "@/lib/geo";
-import type { MapCountry } from "./types";
+import type { MapCountry, MapFacilityMarker } from "./types";
 
 /* ------------------------------ GeoJSON model ----------------------------- */
 
@@ -156,8 +156,24 @@ function Stars() {
 
 /* ----------------------------- Camera focus ------------------------------- */
 
-/** Glide the camera so the given lat/lng faces the viewer. */
-function CameraFocus({ target }: { target: { lat: number; lng: number } | null }) {
+/** Camera distance from the globe centre for each drill-down level. */
+export const ZOOM = {
+  world: 3.1,
+  country: 2.0,
+  city: 1.75,
+} as const;
+
+/**
+ * Glide the camera so the given lat/lng faces the viewer, zooming to the
+ * requested distance so country / city selections fill the view.
+ */
+function CameraFocus({
+  target,
+  targetDistance,
+}: {
+  target: { lat: number; lng: number } | null;
+  targetDistance: number;
+}) {
   const camera = useThree((state) => state.camera);
   const destination = useRef<THREE.Vector3 | null>(null);
 
@@ -168,9 +184,8 @@ function CameraFocus({ target }: { target: { lat: number; lng: number } | null }
     }
     const [x, y, z] = latLngToVector3(target.lat, target.lng, 1);
     const direction = new THREE.Vector3(x, y, z).normalize();
-    const distance = THREE.MathUtils.clamp(camera.position.length(), 2.2, 3.4);
-    destination.current = direction.multiplyScalar(distance);
-  }, [target, camera]);
+    destination.current = direction.multiplyScalar(targetDistance);
+  }, [target, targetDistance, camera]);
 
   useFrame((_, delta) => {
     const goal = destination.current;
@@ -335,6 +350,126 @@ function CityMarker({
   );
 }
 
+/* ------------------------ Facility & distance markers --------------------- */
+
+/** Facility pin — warm amber so it stands out from aqua countries / teal cities. */
+function FacilityMarker({
+  lat,
+  lng,
+  name,
+  onSelect,
+  onHover,
+}: {
+  lat: number;
+  lng: number;
+  name: string;
+  onSelect: () => void;
+  onHover: (hovering: boolean) => void;
+}) {
+  const group = useRef<THREE.Group>(null);
+  const glow = useRef<THREE.Mesh>(null);
+  const position = useMemo(() => latLngToVector3(lat, lng, 1.034), [lat, lng]);
+
+  useFrame(({ clock }) => {
+    const holder = group.current;
+    if (!holder) return;
+    const t = clock.elapsedTime;
+    holder.scale.setScalar(1 + Math.sin(t * 3.2) * 0.12);
+
+    const glowMesh = glow.current;
+    if (glowMesh) {
+      const material = glowMesh.material as THREE.MeshBasicMaterial;
+      material.opacity = 0.35 + Math.sin(t * 3.2) * 0.14;
+    }
+  });
+
+  return (
+    <group ref={group} position={position}>
+      {/* Invisible hit target so the small pin is easy to click. */}
+      <mesh
+        onClick={(event) => {
+          event.stopPropagation();
+          onSelect();
+        }}
+        onPointerOver={(event) => {
+          event.stopPropagation();
+          onHover(true);
+        }}
+        onPointerOut={() => onHover(false)}
+      >
+        <sphereGeometry args={[0.07, 12, 12]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+
+      <mesh ref={glow}>
+        <sphereGeometry args={[0.04, 20, 20]} />
+        <meshBasicMaterial color="#f59e0b" transparent opacity={0.4} depthWrite={false} />
+      </mesh>
+
+      <mesh>
+        <sphereGeometry args={[0.016, 16, 16]} />
+        <meshBasicMaterial color="#fbbf24" />
+      </mesh>
+
+      {/* Slightly larger white core so it reads against the glow. */}
+      <mesh>
+        <sphereGeometry args={[0.008, 12, 12]} />
+        <meshBasicMaterial color="#ffffff" />
+      </mesh>
+    </group>
+  );
+}
+
+/** Patient's own location — a soft blue pulsing dot. */
+function UserMarker({ lat, lng }: { lat: number; lng: number }) {
+  const glow = useRef<THREE.Mesh>(null);
+  const position = useMemo(() => latLngToVector3(lat, lng, 1.03), [lat, lng]);
+
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    if (glow.current) {
+      const material = glow.current.material as THREE.MeshBasicMaterial;
+      material.opacity = 0.45 + Math.sin(t * 3) * 0.2;
+      glow.current.scale.setScalar(1 + Math.sin(t * 3) * 0.22);
+    }
+  });
+
+  return (
+    <group position={position}>
+      <mesh ref={glow}>
+        <sphereGeometry args={[0.05, 20, 20]} />
+        <meshBasicMaterial color="#38bdf8" transparent opacity={0.5} depthWrite={false} />
+      </mesh>
+      <mesh>
+        <sphereGeometry args={[0.016, 16, 16]} />
+        <meshBasicMaterial color="#ffffff" />
+      </mesh>
+    </group>
+  );
+}
+
+/**
+ * Great-circle arc from the patient to a facility, lifted above the sphere so
+ * it reads clearly against the globe.
+ */
+function DistanceArc({ from, to }: { from: [number, number]; to: [number, number] }) {
+  const points = useMemo(() => {
+    const a = new THREE.Vector3(...latLngToVector3(from[0], from[1], 1));
+    const b = new THREE.Vector3(...latLngToVector3(to[0], to[1], 1));
+    const arr: THREE.Vector3[] = [];
+    const segments = 40;
+    for (let i = 0; i <= segments; i++) {
+      const t = i / segments;
+      const p = new THREE.Vector3().lerpVectors(a, b, t).normalize();
+      const r = 1 + 0.16 * Math.sin(Math.PI * t);
+      arr.push(p.multiplyScalar(r));
+    }
+    return arr;
+  }, [from, to]);
+
+  return <Line points={points} color="#38bdf8" lineWidth={2} dashed={false} />;
+}
+
 type Fill = {
   key: string;
   iso2: string;
@@ -346,6 +481,9 @@ function World({
   world,
   countries,
   cities,
+  facilities,
+  userLocation,
+  distanceArcs,
   activeCodes,
   hovered,
   selected,
@@ -353,10 +491,15 @@ function World({
   onSelect,
   onSelectCity,
   onHoverCity,
+  onSelectFacility,
+  onHoverFacility,
 }: {
   world: WorldGeo;
   countries: MapCountry[];
   cities: CityMarkerData[];
+  facilities: MapFacilityMarker[];
+  userLocation: { lat: number; lng: number } | null;
+  distanceArcs: Array<{ id: string; from: [number, number]; to: [number, number] }>;
   activeCodes: Set<string>;
   hovered: string | null;
   selected: string | null;
@@ -364,6 +507,8 @@ function World({
   onSelect: (code: string) => void;
   onSelectCity: (id: string) => void;
   onHoverCity: (hovering: boolean) => void;
+  onSelectFacility: (id: string) => void;
+  onHoverFacility: (hovering: boolean) => void;
 }) {
   const fills = useMemo<Fill[]>(() => {
     const built: Fill[] = [];
@@ -499,6 +644,23 @@ function World({
           onHover={onHoverCity}
         />
       ))}
+
+      {userLocation && <UserMarker lat={userLocation.lat} lng={userLocation.lng} />}
+
+      {distanceArcs.map((arc) => (
+        <DistanceArc key={arc.id} from={arc.from} to={arc.to} />
+      ))}
+
+      {facilities.map((facility) => (
+        <FacilityMarker
+          key={facility.id}
+          lat={facility.lat}
+          lng={facility.lng}
+          name={facility.name}
+          onSelect={() => onSelectFacility(facility.id)}
+          onHover={onHoverFacility}
+        />
+      ))}
     </group>
   );
 }
@@ -516,19 +678,33 @@ export type GlobeProps = {
   countries: MapCountry[];
   /** City pins for the currently selected country (empty when none). */
   cities: CityMarkerData[];
+  /** Facility pins for the currently selected city (empty when none). */
+  facilities: MapFacilityMarker[];
+  /** Patient's location, if geolocation was granted. */
+  userLocation: { lat: number; lng: number } | null;
+  /** Great-circle arcs from the patient to each visible facility. */
+  distanceArcs: Array<{ id: string; from: [number, number]; to: [number, number] }>;
   selectedCode: string | null;
   focus: { lat: number; lng: number } | null;
+  /** Camera distance for the current drill-down level (see ZOOM). */
+  focusDistance: number;
   onSelectCountry: (code: string) => void;
   onSelectCity: (id: string) => void;
+  onSelectFacility: (id: string) => void;
 };
 
 export default function Globe({
   countries,
   cities,
+  facilities,
+  userLocation,
+  distanceArcs,
   selectedCode,
   focus,
+  focusDistance,
   onSelectCountry,
   onSelectCity,
+  onSelectFacility,
 }: GlobeProps) {
   const [world, setWorld] = useState<WorldGeo | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -613,6 +789,9 @@ export default function Globe({
             world={world}
             countries={countries}
             cities={cities}
+            facilities={facilities}
+            userLocation={userLocation}
+            distanceArcs={distanceArcs}
             activeCodes={activeCodes}
             hovered={hovered}
             selected={selectedCode}
@@ -624,10 +803,16 @@ export default function Globe({
                 document.body.style.cursor = hovering ? "pointer" : "";
               }
             }}
+            onSelectFacility={onSelectFacility}
+            onHoverFacility={(hovering) => {
+              if (typeof document !== "undefined") {
+                document.body.style.cursor = hovering ? "pointer" : "";
+              }
+            }}
           />
         )}
 
-        <CameraFocus target={focus} />
+        <CameraFocus target={focus} targetDistance={focusDistance} />
 
         <OrbitControls
           makeDefault
@@ -636,7 +821,7 @@ export default function Globe({
           enablePan={false}
           autoRotate={!focus}
           autoRotateSpeed={0.35}
-          minDistance={1.7}
+          minDistance={1.6}
           maxDistance={6}
         />
       </Canvas>
