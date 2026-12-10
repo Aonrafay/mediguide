@@ -49,6 +49,10 @@ body {
 .dark .text-navy\/75 { color: rgba(238, 238, 238, 0.75); }
 .dark .text-navy\/55 { color: rgba(238, 238, 238, 0.55); }
 .dark .text-navy\/35 { color: rgba(238, 238, 238, 0.35); }
+/* Teal text on dark surfaces — bg-aqua maps to teal in dark mode,
+   so text-teal must be light to stay readable on teal buttons/badges. */
+.dark .text-teal { color: #ffffff; }
+.dark .text-teal-dark { color: #b9e4e8; }
 
 /* Soft accent surfaces (dark) */
 .dark .bg-teal-50 { background-color: #0d2f33; }
