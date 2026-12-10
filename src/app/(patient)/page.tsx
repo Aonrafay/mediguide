@@ -1,8 +1,11 @@
 import Link from "next/link";
 
 import { DoctorCard, FacilityCard } from "@/components/patient/cards";
+import WorldMapSection from "@/components/world-map/WorldMapSection";
+import type { MapCountry } from "@/components/world-map/types";
+import { CITY_GEO, COUNTRY_GEO } from "@/lib/geo";
 import { db } from "@/lib/db";
-import { flagEmoji } from "@/lib/slugs";
+import { flagEmoji, slugify } from "@/lib/slugs";
 import { getI18n, loadContentTranslator } from "@/lib/i18n/server";
 
 export const instant = false;
@@ -80,6 +83,60 @@ export default async function HomePage() {
         (facilitiesByCountry.get(countryId) ?? 0) + row._count
       );
   }
+
+  // Data for the interactive 3D world map (countries -> cities -> facilities).
+  // Only positions present in the static geo tables are shown on the globe.
+  const mapCountries = await db.country.findMany({
+    where: { isActive: true },
+    orderBy: { name: "asc" },
+    include: {
+      cities: {
+        where: { isActive: true },
+        orderBy: { name: "asc" },
+        include: {
+          facilities: {
+            where: { isActive: true },
+            orderBy: [{ createdAt: "desc" }],
+            include: {
+              type: true,
+              _count: { select: { doctors: true } },
+            },
+          },
+        },
+      },
+    },
+  });
+
+  const worldCountries: MapCountry[] = mapCountries
+    .filter((country) => COUNTRY_GEO[country.code])
+    .map((country) => {
+      const cities = country.cities
+        .filter((city) => CITY_GEO[city.name])
+        .map((city) => ({
+          id: city.id,
+          name: tr("City", city.id, "name", city.name),
+          slug: slugify(city.name),
+          lat: CITY_GEO[city.name]!.lat,
+          lng: CITY_GEO[city.name]!.lng,
+          facilitiesLabel: t("home.mapNFacilities", { n: city.facilities.length }),
+          facilities: city.facilities.map((facility) => ({
+            id: facility.id,
+            name: tr("Facility", facility.id, "name", facility.name),
+            icon: facility.type.icon ?? "🏥",
+            doctorsLabel: t("home.mapNDoctors", { n: facility._count.doctors }),
+          })),
+        }));
+
+      return {
+        code: country.code,
+        name: tr("Country", country.id, "name", country.name),
+        flag: flagEmoji(country.code),
+        lat: COUNTRY_GEO[country.code]!.lat,
+        lng: COUNTRY_GEO[country.code]!.lng,
+        citiesLabel: t("home.mapNCities", { n: cities.length }),
+        cities,
+      };
+    });
 
   return (
     <main>
@@ -168,6 +225,28 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Interactive 3D world map — country -> city -> facility drill-down */}
+      {worldCountries.length > 0 && (
+        <WorldMapSection
+          countries={worldCountries}
+          labels={{
+            title: t("home.mapTitle"),
+            subtitle: t("home.mapSubtitle"),
+            hint: t("home.mapHint"),
+            reset: t("home.mapReset"),
+            selectPrompt: t("home.mapSelectPrompt"),
+            world: t("home.mapWorld"),
+            back: t("home.mapBack"),
+            cities: t("home.mapCitiesLabel"),
+            facilities: t("home.mapFacilitiesLabel"),
+            noCities: t("home.mapNoCities"),
+            noFacilities: t("home.mapNoFacilities"),
+            viewCountry: t("home.mapViewCountry"),
+            viewCity: t("home.mapViewCity"),
+          }}
+        />
+      )}
 
       {/* How it works */}
       <section className="bg-white py-14">
@@ -374,7 +453,7 @@ export default async function HomePage() {
           <p className="mx-auto mt-2 max-w-xl text-navy/35">{t("about.ctaText")}</p>
           <Link
             href="/contact"
-            className="mt-6 inline-block rounded-xl bg-aqua0 px-6 py-3 font-semibold text-white transition hover:bg-teal"
+            className="mt-6 inline-block rounded-xl bg-teal px-6 py-3 font-semibold text-white transition hover:bg-teal-dark"
           >
             {t("about.ctaButton")}
           </Link>
