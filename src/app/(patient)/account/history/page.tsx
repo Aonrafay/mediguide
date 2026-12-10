@@ -300,7 +300,7 @@ export default async function HistoryPage({
               <div className="flex items-start justify-between gap-3">
                 <p className="font-semibold text-navy">{n.title}</p>
                 {!n.isRead && (
-                  <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-aqua0" />
+                  <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-teal" />
                 )}
               </div>
               <p className="mt-1 text-sm text-navy/75">{n.message}</p>

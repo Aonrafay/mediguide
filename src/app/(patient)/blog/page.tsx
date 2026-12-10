@@ -51,7 +51,7 @@ export default async function BlogPage({
             name="q"
             defaultValue={q}
             placeholder={t("blog.searchPlaceholder")}
-            className="w-full rounded-xl border border-gray-bg px-4 py-2.5 text-sm outline-none focus:border-teal-400"
+            className="w-full rounded-xl border border-gray-bg px-4 py-2.5 text-sm outline-none focus:border-teal"
           />
           <button
             type="submit"

@@ -81,7 +81,7 @@ export default async function PortfolioPage({ params }: Props) {
   return (
     <main>
       {/* Cover banner */}
-      <section className="bg-gradient-to-r from-teal-dark via-teal-dark to-teal-700 text-white">
+      <section className="bg-gradient-to-r from-teal-dark via-teal-dark to-teal text-white">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-full bg-white/10 px-3 py-1 text-sm">

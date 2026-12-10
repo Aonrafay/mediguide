@@ -113,7 +113,7 @@ export default async function AdminLanguagesPage({
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <Link
                   href={`/admin/translations?lang=${language.code}`}
-                  className="rounded-lg px-2.5 py-1 font-medium text-teal ring-1 ring-teal-200 transition hover:bg-aqua"
+                  className="rounded-lg px-2.5 py-1 font-medium text-teal ring-1 ring-teal/50 transition hover:bg-aqua"
                 >
                   Translate
                 </Link>
