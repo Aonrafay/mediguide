@@ -244,6 +244,8 @@ export default async function HomePage() {
             noFacilities: t("home.mapNoFacilities"),
             viewCountry: t("home.mapViewCountry"),
             viewCity: t("home.mapViewCity"),
+            distanceKm: t("home.mapDistanceKm"),
+            distanceMeasuring: t("home.mapDistanceMeasuring"),
           }}
         />
       )}

@@ -50,4 +50,8 @@ export type WorldMapLabels = {
   noFacilities: string;
   viewCountry: string;
   viewCity: string;
+  /** "{n} km from you" — straight-line distance to the selected city. */
+  distanceKm: string;
+  /** Shown while the browser is still resolving the user's location. */
+  distanceMeasuring: string;
 };

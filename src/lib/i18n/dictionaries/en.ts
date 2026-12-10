@@ -40,6 +40,8 @@ export const en: Record<string, string> = {
   "home.mapNoFacilities": "No active facilities in this city yet.",
   "home.mapViewCountry": "View full country page →",
   "home.mapViewCity": "View all facilities in this city →",
+  "home.mapDistanceKm": "≈ {n} km from you",
+  "home.mapDistanceMeasuring": "Measuring distance…",
   "home.howTitle": "How MediGuide works",
   "home.s1t": "1. Choose your location",
   "home.s1d": "Pick your country and city — MediGuide narrows everything down for you.",

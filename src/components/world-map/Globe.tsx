@@ -259,6 +259,82 @@ function Marker({
 
 /* --------------------------------- World --------------------------------- */
 
+/** City pin for the selected country — visually distinct from country pins. */
+export type CityMarkerData = {
+  id: string;
+  lat: number;
+  lng: number;
+  selected: boolean;
+};
+
+function CityMarker({
+  lat,
+  lng,
+  selected,
+  onSelect,
+  onHover,
+}: {
+  lat: number;
+  lng: number;
+  selected: boolean;
+  onSelect: () => void;
+  onHover: (hovering: boolean) => void;
+}) {
+  const group = useRef<THREE.Group>(null);
+  const glow = useRef<THREE.Mesh>(null);
+  const position = useMemo(() => latLngToVector3(lat, lng, 1.028), [lat, lng]);
+
+  useFrame(({ clock }) => {
+    const holder = group.current;
+    if (!holder) return;
+    const t = clock.elapsedTime;
+    const base = selected ? 1.7 : 1;
+    const pulse = selected ? 1 + Math.sin(t * 4) * 0.18 : 1;
+    holder.scale.setScalar(base * pulse);
+
+    const glowMesh = glow.current;
+    if (glowMesh) {
+      const material = glowMesh.material as THREE.MeshBasicMaterial;
+      material.opacity = selected ? 0.5 + Math.sin(t * 4) * 0.15 : 0.28;
+    }
+  });
+
+  return (
+    <group ref={group} position={position}>
+      {/* Invisible hit target — easier to click than the tiny visible dot. */}
+      <mesh
+        onClick={(event) => {
+          event.stopPropagation();
+          onSelect();
+        }}
+        onPointerOver={(event) => {
+          event.stopPropagation();
+          onHover(true);
+        }}
+        onPointerOut={() => onHover(false)}
+      >
+        <sphereGeometry args={[0.06, 12, 12]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+
+      <mesh ref={glow}>
+        <sphereGeometry args={[0.038, 20, 20]} />
+        <meshBasicMaterial
+          color={selected ? "#57bccb" : "#167d8d"}
+          transparent
+          opacity={0.3}
+          depthWrite={false}
+        />
+      </mesh>
+
+      <mesh>
+        <sphereGeometry args={[0.013, 16, 16]} />
+        <meshBasicMaterial color={selected ? "#ffffff" : "#57bccb"} />
+      </mesh>
+    </group>
+  );
+}
+
 type Fill = {
   key: string;
   iso2: string;
@@ -269,19 +345,25 @@ type Fill = {
 function World({
   world,
   countries,
+  cities,
   activeCodes,
   hovered,
   selected,
   onHover,
   onSelect,
+  onSelectCity,
+  onHoverCity,
 }: {
   world: WorldGeo;
   countries: MapCountry[];
+  cities: CityMarkerData[];
   activeCodes: Set<string>;
   hovered: string | null;
   selected: string | null;
   onHover: (code: string | null) => void;
   onSelect: (code: string) => void;
+  onSelectCity: (id: string) => void;
+  onHoverCity: (hovering: boolean) => void;
 }) {
   const fills = useMemo<Fill[]>(() => {
     const built: Fill[] = [];
@@ -406,6 +488,17 @@ function World({
           onHover={(hovering) => onHover(hovering ? country.code : null)}
         />
       ))}
+
+      {cities.map((city) => (
+        <CityMarker
+          key={city.id}
+          lat={city.lat}
+          lng={city.lng}
+          selected={city.selected}
+          onSelect={() => onSelectCity(city.id)}
+          onHover={onHoverCity}
+        />
+      ))}
     </group>
   );
 }
@@ -421,16 +514,21 @@ const INITIAL_CAMERA: [number, number, number] = (() => {
 
 export type GlobeProps = {
   countries: MapCountry[];
+  /** City pins for the currently selected country (empty when none). */
+  cities: CityMarkerData[];
   selectedCode: string | null;
   focus: { lat: number; lng: number } | null;
   onSelectCountry: (code: string) => void;
+  onSelectCity: (id: string) => void;
 };
 
 export default function Globe({
   countries,
+  cities,
   selectedCode,
   focus,
   onSelectCountry,
+  onSelectCity,
 }: GlobeProps) {
   const [world, setWorld] = useState<WorldGeo | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -514,11 +612,18 @@ export default function Globe({
           <World
             world={world}
             countries={countries}
+            cities={cities}
             activeCodes={activeCodes}
             hovered={hovered}
             selected={selectedCode}
             onHover={handleHover}
             onSelect={onSelectCountry}
+            onSelectCity={onSelectCity}
+            onHoverCity={(hovering) => {
+              if (typeof document !== "undefined") {
+                document.body.style.cursor = hovering ? "pointer" : "";
+              }
+            }}
           />
         )}
 

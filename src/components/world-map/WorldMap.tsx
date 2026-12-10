@@ -38,6 +38,21 @@ export default function WorldMap({
     [focusLat, focusLng]
   );
 
+  // City pins for the selected country — the globe draws these so the
+  // drill-down is visible in 3D as well as in the side panel.
+  const cityMarkers = useMemo(
+    () =>
+      country
+        ? country.cities.map((entry) => ({
+            id: entry.id,
+            lat: entry.lat,
+            lng: entry.lng,
+            selected: entry.id === cityId,
+          }))
+        : [],
+    [country, cityId]
+  );
+
   const selectCountry = useCallback((nextCode: string) => {
     setCode(nextCode);
     setCityId(null);
@@ -68,9 +83,11 @@ export default function WorldMap({
         >
           <Globe
             countries={countries}
+            cities={cityMarkers}
             selectedCode={code}
             focus={focus}
             onSelectCountry={selectCountry}
+            onSelectCity={selectCity}
           />
           <p className="pointer-events-none absolute inset-x-0 bottom-3 z-10 text-center text-[11px] text-white/45">
             {labels.hint}
