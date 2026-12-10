@@ -69,41 +69,41 @@ export default async function FacilityPage({ params }: Props) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       {/* Breadcrumb */}
-      <nav className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-teal-700">
+      <nav className="text-sm text-navy/55">
+        <Link href="/" className="hover:text-teal">
           {t("common.home")}
         </Link>{" "}
         /{" "}
         <Link
           href={`/c/${facility.city.country.code.toLowerCase()}`}
-          className="hover:text-teal-700"
+          className="hover:text-teal"
         >
           {countryName}
         </Link>{" "}
         /{" "}
         <Link
           href={`/c/${facility.city.country.code.toLowerCase()}/${slugify(facility.city.name)}`}
-          className="hover:text-teal-700"
+          className="hover:text-teal"
         >
           {cityName}
         </Link>{" "}
-        / <span className="text-slate-700">{facilityName}</span>
+        / <span className="text-navy">{facilityName}</span>
       </nav>
 
       {/* Banner */}
-      <div className="mt-4 overflow-hidden rounded-3xl bg-gradient-to-r from-teal-600 to-teal-500 p-8 text-white sm:p-10">
+      <div className="mt-4 overflow-hidden rounded-3xl bg-gradient-to-r from-teal to-teal-dark p-8 text-white sm:p-10">
         <div className="flex flex-wrap items-center gap-3">
           <span className="rounded-full bg-white/15 px-3 py-1 text-sm">
             {facility.type.icon} {typeName}
           </span>
           {facility.isVerified && (
-            <span className="rounded-full bg-emerald-400/20 px-3 py-1 text-sm font-medium text-emerald-50">
+            <span className="rounded-full bg-aqua/20 px-3 py-1 text-sm font-medium text-navy">
               {t("facility.verified")}
             </span>
           )}
         </div>
         <h1 className="mt-3 text-3xl font-bold sm:text-4xl">{facilityName}</h1>
-        <p className="mt-2 text-teal-50">
+        <p className="mt-2 text-white">
           📍 {facility.address} — {cityName}, {flagEmoji(facility.city.country.code)}{" "}
           {countryName}
         </p>
@@ -114,17 +114,17 @@ export default async function FacilityPage({ params }: Props) {
         <div className="space-y-8">
           {description && (
             <section>
-              <h2 className="text-xl font-bold text-slate-900">{t("facility.about")}</h2>
-              <p className="mt-2 leading-relaxed text-slate-600">{description}</p>
+              <h2 className="text-xl font-bold text-navy">{t("facility.about")}</h2>
+              <p className="mt-2 leading-relaxed text-navy/75">{description}</p>
             </section>
           )}
 
           {/* Quick booking section */}
           <section>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-xl font-bold text-navy">
               {t("facility.bookTitle")}
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-navy/55">
               {t("facility.bookSub", { name: facilityName })}
             </p>
             <div className="mt-4 space-y-3">
@@ -132,17 +132,17 @@ export default async function FacilityPage({ params }: Props) {
                 facility.doctors.map((doctor) => (
                   <div
                     key={doctor.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-nowrap"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-bg bg-white p-4 sm:flex-nowrap"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-semibold text-navy">
                         {doctor.name}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-navy/55">
                         {doctor.specialty.icon}{" "}
                         {tr("Specialty", doctor.specialtyId, "name", doctor.specialty.name)}
                       </p>
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-navy/35">
                         📅 {t("facility.bookAvailability", {
                           dow: doctorAvailabilityLabel(doctor.availability),
                         })}
@@ -150,20 +150,20 @@ export default async function FacilityPage({ params }: Props) {
                     </div>
                     <Link
                       href={`/book/${doctor.id}`}
-                      className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-700 whitespace-nowrap"
+                      className="rounded-lg bg-teal px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-dark whitespace-nowrap"
                     >
                       {t("facility.bookBtn")}
                     </Link>
                   </div>
                 ))
               ) : (
-                <p className="text-slate-400">{t("facility.noDoctors")}</p>
+                <p className="text-navy/35">{t("facility.noDoctors")}</p>
               )}
             </div>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-xl font-bold text-navy">
               {t("facility.doctors", { n: facility.doctors.length })}
             </h2>
             <div className="mt-4 space-y-4">
@@ -194,7 +194,7 @@ export default async function FacilityPage({ params }: Props) {
                 />
               ))}
               {facility.doctors.length === 0 && (
-                <p className="text-slate-400">{t("facility.noDoctors")}</p>
+                <p className="text-navy/35">{t("facility.noDoctors")}</p>
               )}
             </div>
           </section>
@@ -202,9 +202,9 @@ export default async function FacilityPage({ params }: Props) {
 
         {/* Sidebar */}
         <aside className="space-y-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h3 className="font-bold text-slate-900">{t("facility.contact")}</h3>
-            <ul className="mt-3 space-y-2 text-sm text-slate-600">
+          <div className="rounded-2xl border border-gray-bg bg-white p-5">
+            <h3 className="font-bold text-navy">{t("facility.contact")}</h3>
+            <ul className="mt-3 space-y-2 text-sm text-navy/75">
               {facility.phone && <li>📞 {facility.phone}</li>}
               {facility.email && <li>✉️ {facility.email}</li>}
               <li>🏙️ {cityName}</li>
@@ -217,7 +217,7 @@ export default async function FacilityPage({ params }: Props) {
                 href={facility.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 block rounded-lg bg-teal-600 px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-teal-700"
+                className="mt-4 block rounded-lg bg-teal px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-teal-dark"
               >
                 {t("facility.openMaps")}
               </a>
@@ -225,7 +225,7 @@ export default async function FacilityPage({ params }: Props) {
             {facility.planTier !== "NONE" && (
               <Link
                 href={`/portfolio/${facility.id}`}
-                className="mt-3 block rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-center text-sm font-bold text-amber-700 transition hover:bg-amber-100"
+                className="mt-3 block rounded-lg border border-teal bg-aqua px-4 py-2 text-center text-sm font-bold text-navy transition hover:bg-aqua"
               >
                 {t("pf.viewPortfolio")}
               </Link>
@@ -233,8 +233,8 @@ export default async function FacilityPage({ params }: Props) {
           </div>
 
           {images.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h3 className="font-bold text-slate-900">{t("facility.photos")}</h3>
+            <div className="rounded-2xl border border-gray-bg bg-white p-5">
+              <h3 className="font-bold text-navy">{t("facility.photos")}</h3>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 {images.slice(0, 4).map((src) => (
                   // Plain <img> — external gallery URLs are unoptimized by design

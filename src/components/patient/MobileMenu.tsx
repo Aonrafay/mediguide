@@ -34,13 +34,13 @@ export default function MobileMenu({ children }: { children: ReactNode }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label="Menu"
-        className="rounded-full border border-slate-200 px-3 py-1.5 text-lg leading-none transition hover:bg-slate-100"
+        className="rounded-full border border-gray-bg px-3 py-1.5 text-lg leading-none transition hover:bg-gray-bg"
       >
         {open ? "✕" : "☰"}
       </button>
 
       {open && (
-        <div className="absolute end-0 top-12 z-50 w-64 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
+        <div className="absolute end-0 top-12 z-50 w-64 rounded-2xl border border-gray-bg bg-white p-3 shadow-xl">
           {children}
         </div>
       )}

@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { submitServiceRequest, type ServiceRequestState } from "@/lib/actions/partner";
 
 const inputClass =
-  "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200";
+  "mt-1 w-full rounded-lg border border-gray-bg px-3 py-2 text-sm outline-none focus:border-teal focus:ring-2 ring-teal/50";
 
 export default function ServiceRequestForm({
   labels,
@@ -23,9 +23,9 @@ export default function ServiceRequestForm({
 
   if (state.success) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center">
+      <div className="rounded-2xl border border-aqua bg-aqua p-8 text-center">
         <p className="text-4xl">🤝</p>
-        <p className="mt-3 font-semibold text-emerald-800">{state.success}</p>
+        <p className="mt-3 font-semibold text-teal-dark">{state.success}</p>
       </div>
     );
   }
@@ -34,27 +34,27 @@ export default function ServiceRequestForm({
     <form action={formAction} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-sm font-medium text-slate-700">{labels.business}</label>
+          <label className="block text-sm font-medium text-navy">{labels.business}</label>
           <input name="businessName" required className={inputClass} placeholder="City Care Dental" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700">{labels.person}</label>
+          <label className="block text-sm font-medium text-navy">{labels.person}</label>
           <input name="contactPerson" required className={inputClass} placeholder="Dr. Kamran Ali" />
         </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-sm font-medium text-slate-700">{labels.email}</label>
+          <label className="block text-sm font-medium text-navy">{labels.email}</label>
           <input name="email" type="email" required className={inputClass} placeholder="you@your-facility.com" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700">{labels.phone}</label>
+          <label className="block text-sm font-medium text-navy">{labels.phone}</label>
           <input name="phone" className={inputClass} placeholder="+92 300 0000000" />
         </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-sm font-medium text-slate-700">{labels.busType}</label>
+          <label className="block text-sm font-medium text-navy">{labels.busType}</label>
           <select name="businessType" className={inputClass} defaultValue="">
             <option value="">{labels.btOther}</option>
             <option value="HOSPITAL">{labels.btHospital}</option>
@@ -64,7 +64,7 @@ export default function ServiceRequestForm({
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700">{labels.facility}</label>
+          <label className="block text-sm font-medium text-navy">{labels.facility}</label>
           <select name="facilityId" className={inputClass} defaultValue="">
             <option value="">{labels.noFacility}</option>
             {facilities.map((f) => (
@@ -76,7 +76,7 @@ export default function ServiceRequestForm({
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-slate-700">{labels.plan}</label>
+        <label className="block text-sm font-medium text-navy">{labels.plan}</label>
         <select name="packageId" className={inputClass} defaultValue="">
           <option value="">Not sure yet — advise me</option>
           {packages.map((p) => (
@@ -87,7 +87,7 @@ export default function ServiceRequestForm({
         </select>
       </div>
       <div>
-        <label className="block text-sm font-medium text-slate-700">{labels.msgLabel}</label>
+        <label className="block text-sm font-medium text-navy">{labels.msgLabel}</label>
         <textarea name="message" rows={4} className={inputClass} />
       </div>
 
@@ -98,7 +98,7 @@ export default function ServiceRequestForm({
       <button
         type="submit"
         disabled={isPending}
-        className="w-full rounded-lg bg-teal-600 px-4 py-2.5 font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60 sm:w-auto"
+        className="w-full rounded-lg bg-teal px-4 py-2.5 font-semibold text-white transition hover:bg-teal-dark disabled:opacity-60 sm:w-auto"
       >
         {isPending ? labels.sending : labels.submit}
       </button>

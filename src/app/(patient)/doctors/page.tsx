@@ -73,7 +73,7 @@ export default async function DoctorsDirectoryPage({
   ]);
 
   const selectClass =
-    "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-teal-500";
+    "rounded-lg border border-gray-bg bg-white px-3 py-2 text-sm text-navy outline-none focus:border-teal";
 
   const sortLabels: Record<Sort, string> = {
     rating: t("dir.sortRating"),
@@ -85,15 +85,15 @@ export default async function DoctorsDirectoryPage({
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       <header>
-        <h1 className="text-3xl font-bold text-slate-900">{t("dir.title")}</h1>
-        <p className="mt-1 text-slate-500">
+        <h1 className="text-3xl font-bold text-navy">{t("dir.title")}</h1>
+        <p className="mt-1 text-navy/55">
           {t("dir.found", { n: doctors.length })}
           {q && ` ${t("dir.for", { q })}`}
         </p>
       </header>
 
       {/* Filters */}
-      <form className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+      <form className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-gray-bg bg-white p-4">
         {/* Keep the header search term when filtering */}
         <input type="hidden" name="q" value={q} />
 
@@ -133,27 +133,27 @@ export default async function DoctorsDirectoryPage({
           ))}
         </select>
 
-        <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
+        <label className="flex items-center gap-2 text-sm font-medium text-navy">
           <input
             type="checkbox"
             name="video"
             value="1"
             defaultChecked={videoOnly}
-            className="h-4 w-4 rounded border-slate-300 accent-teal-600"
+            className="h-4 w-4 rounded border-gray-bg accent-teal"
           />
           {t("dir.videoOnly")}
         </label>
 
         <button
           type="submit"
-          className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-700"
+          className="rounded-lg bg-teal px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-dark"
         >
           {t("dir.apply")}
         </button>
         {(countryId || cityId || specialtyId || videoOnly || q) && (
           <Link
             href="/doctors"
-            className="text-sm font-medium text-slate-500 hover:text-slate-700"
+            className="text-sm font-medium text-navy/55 hover:text-navy"
           >
             {t("dir.clear")}
           </Link>
@@ -198,7 +198,7 @@ export default async function DoctorsDirectoryPage({
           />
         ))}
         {doctors.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-400 md:col-span-2">
+          <div className="rounded-2xl border border-dashed border-gray-bg p-10 text-center text-navy/35 md:col-span-2">
             {t("dir.none")}
           </div>
         )}
@@ -206,3 +206,4 @@ export default async function DoctorsDirectoryPage({
     </main>
   );
 }
+

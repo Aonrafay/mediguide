@@ -32,25 +32,25 @@ export default async function AdminMessagesPage() {
         {messages.map((message) => (
           <tr
             key={message.id}
-            className={message.isRead ? "text-slate-700" : "bg-teal-50/50 font-medium"}
+            className={message.isRead ? "text-navy" : "bg-aqua/50 font-medium"}
           >
             <td className="px-4 py-3">
-              <p className={message.isRead ? "" : "font-semibold text-slate-900"}>
+              <p className={message.isRead ? "" : "font-semibold text-navy"}>
                 {message.name}
               </p>
-              <p className="text-xs text-slate-400">{message.email}</p>
+              <p className="text-xs text-navy/35">{message.email}</p>
               {message.phone && (
-                <p className="text-xs text-slate-400">📞 {message.phone}</p>
+                <p className="text-xs text-navy/35">📞 {message.phone}</p>
               )}
             </td>
             <td className="px-4 py-3">
-              {!message.isRead && <span className="me-1 text-teal-600">●</span>}
+              {!message.isRead && <span className="me-1 text-teal">●</span>}
               {message.subject}
             </td>
             <td className="max-w-sm px-4 py-3 text-sm">
-              <span className="line-clamp-2 text-slate-600">{message.message}</span>
+              <span className="line-clamp-2 text-navy/75">{message.message}</span>
             </td>
-            <td className="px-4 py-3 text-xs text-slate-500">
+            <td className="px-4 py-3 text-xs text-navy/55">
               {new Date(message.createdAt).toLocaleString("en-US", {
                 month: "short",
                 day: "numeric",
@@ -65,7 +65,7 @@ export default async function AdminMessagesPage() {
                     <input type="hidden" name="id" value={message.id} />
                     <button
                       type="submit"
-                      className="rounded-lg px-2.5 py-1 font-medium text-amber-700 ring-1 ring-amber-200 transition hover:bg-amber-50"
+                      className="rounded-lg px-2.5 py-1 font-medium text-navy ring-1 ring-teal/50 transition hover:bg-aqua"
                     >
                       Mark unread
                     </button>
@@ -75,7 +75,7 @@ export default async function AdminMessagesPage() {
                     <input type="hidden" name="id" value={message.id} />
                     <button
                       type="submit"
-                      className="rounded-lg px-2.5 py-1 font-medium text-emerald-700 ring-1 ring-emerald-200 transition hover:bg-emerald-50"
+                      className="rounded-lg px-2.5 py-1 font-medium text-teal-dark ring-1 ring-teal/50 transition hover:bg-aqua"
                     >
                       Mark read
                     </button>
@@ -83,7 +83,7 @@ export default async function AdminMessagesPage() {
                 )}
                 <a
                   href={`mailto:${message.email}?subject=Re: ${encodeURIComponent(message.subject)}`}
-                  className="rounded-lg px-2.5 py-1 font-medium text-sky-700 ring-1 ring-sky-200 transition hover:bg-sky-50"
+                  className="rounded-lg px-2.5 py-1 font-medium text-teal ring-1 ring-teal/50 transition hover:bg-aqua"
                 >
                   Reply ↗
                 </a>
@@ -98,7 +98,7 @@ export default async function AdminMessagesPage() {
         ))}
         {messages.length === 0 && (
           <tr>
-            <td colSpan={5} className="px-4 py-10 text-center text-slate-400">
+            <td colSpan={5} className="px-4 py-10 text-center text-navy/35">
               No contact messages yet — they will appear here when someone fills the
               form on /contact.
             </td>
@@ -108,3 +108,4 @@ export default async function AdminMessagesPage() {
     </div>
   );
 }
+

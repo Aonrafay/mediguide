@@ -44,7 +44,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         theme === "dark" ? " dark" : ""
       }`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">{children}</body>
+      <body className="min-h-full flex flex-col bg-gray-bg text-navy">{children}</body>
     </html>
   );
 }

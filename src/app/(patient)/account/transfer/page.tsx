@@ -19,11 +19,11 @@ export const metadata = { title: "Transfer History" };
 export const instant = false;
 
 const STATUS_BADGE: Record<string, string> = {
-  NEW: "bg-amber-100 text-amber-700",
-  ACCEPTED: "bg-emerald-100 text-emerald-700",
+  NEW: "bg-aqua text-navy",
+  ACCEPTED: "bg-aqua text-teal-dark",
   DECLINED: "bg-rose-100 text-rose-700",
-  REVOKED: "bg-slate-200 text-slate-600",
-  CANCELLED: "bg-slate-100 text-slate-500",
+  REVOKED: "bg-gray-bg text-navy/75",
+  CANCELLED: "bg-gray-bg text-navy/55",
 };
 
 const STATUS_KEY: Record<string, string> = {
@@ -95,31 +95,31 @@ export default async function TransferPage() {
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
-      <nav className="text-sm text-slate-500">
-        <Link href="/account" className="hover:text-teal-700">
+      <nav className="text-sm text-navy/55">
+        <Link href="/account" className="hover:text-teal">
           {t("notif.back")}
         </Link>
       </nav>
 
       <header className="mt-4">
-        <h1 className="text-3xl font-bold text-slate-900">{t("trf.title")}</h1>
-        <p className="mt-1 text-slate-500">{t("trf.sub")}</p>
+        <h1 className="text-3xl font-bold text-navy">{t("trf.title")}</h1>
+        <p className="mt-1 text-navy/55">{t("trf.sub")}</p>
       </header>
 
       {/* Request form */}
       {appointments.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-400">
+        <p className="mt-8 rounded-2xl border border-dashed border-gray-bg p-8 text-center text-navy/35">
           {t("trf.noVisits")}{" "}
-          <Link href="/doctors" className="text-teal-700 hover:underline">
+          <Link href="/doctors" className="text-teal hover:underline">
             {t("acct.findDoctor")}
           </Link>
         </p>
       ) : targetFacilities.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-400">
+        <p className="mt-8 rounded-2xl border border-dashed border-gray-bg p-8 text-center text-navy/35">
           {t("trf.noTargets")}
         </p>
       ) : (
-        <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6">
+        <section className="mt-8 rounded-3xl border border-gray-bg bg-white p-6">
           <TransferForm
             labels={formLabels}
             sources={Array.from(visited, ([id, name]) => ({ id, name }))}
@@ -158,32 +158,32 @@ export default async function TransferPage() {
 
       {/* My transfers */}
       <section className="mt-12">
-        <h2 className="text-xl font-bold text-slate-900">
+        <h2 className="text-xl font-bold text-navy">
           {t("trf.myTransfers", { n: transfers.length })}
         </h2>
         <div className="mt-4 space-y-4">
           {transfers.map((transfer) => (
             <div
               key={transfer.id}
-              className="rounded-2xl border border-slate-200 bg-white p-5"
+              className="rounded-2xl border border-gray-bg bg-white p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-bold text-slate-900">
+                    <p className="font-bold text-navy">
                       {transfer.sourceFacility
                         ? `${transfer.sourceFacility.name} → ${transfer.targetFacility.name}`
                         : `${t("trf.entireRecord")} → ${transfer.targetFacility.name}`}
                     </p>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        STATUS_BADGE[transfer.status] ?? "bg-slate-100"
+                        STATUS_BADGE[transfer.status] ?? "bg-gray-bg"
                       }`}
                     >
                       {t(STATUS_KEY[transfer.status] ?? "trf.stNew")}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-navy/55">
                     {t("trf.recordsCount", { n: transfer.items.length })} ·{" "}
                     {new Date(transfer.createdAt).toLocaleDateString("en-US", {
                       month: "short",
@@ -192,7 +192,7 @@ export default async function TransferPage() {
                     })}
                   </p>
                   {transfer.note && (
-                    <p className="mt-2 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
+                    <p className="mt-2 rounded-lg bg-gray-bg px-3 py-2 text-sm text-navy/75">
                       💬 {transfer.note}
                     </p>
                   )}
@@ -202,7 +202,7 @@ export default async function TransferPage() {
                     </p>
                   )}
                   {transfer.status === "ACCEPTED" && (
-                    <p className="mt-2 text-xs text-teal-700">
+                    <p className="mt-2 text-xs text-teal">
                       ✔ {t("trf.sharedActive")}
                     </p>
                   )}
@@ -214,7 +214,7 @@ export default async function TransferPage() {
                       <input type="hidden" name="id" value={transfer.id} />
                       <button
                         type="submit"
-                        className="text-sm font-medium text-slate-500 hover:underline"
+                        className="text-sm font-medium text-navy/55 hover:underline"
                       >
                         {t("trf.cancel")}
                       </button>
@@ -222,7 +222,7 @@ export default async function TransferPage() {
                   )}
                   {transfer.status === "ACCEPTED" && (
                     <>
-                      <p className="text-xs text-slate-400">{t("trf.revokeHint")}</p>
+                      <p className="text-xs text-navy/35">{t("trf.revokeHint")}</p>
                       <form action={revokeHistoryTransfer}>
                         <input type="hidden" name="id" value={transfer.id} />
                         <button
@@ -239,7 +239,7 @@ export default async function TransferPage() {
             </div>
           ))}
           {transfers.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-400">
+            <p className="rounded-2xl border border-dashed border-gray-bg p-8 text-center text-navy/35">
               {t("trf.emptyTransfers")}
             </p>
           )}
@@ -248,3 +248,4 @@ export default async function TransferPage() {
     </main>
   );
 }
+

@@ -35,7 +35,7 @@ export const metadata = { title: "My Facility's Bookings" };
 export const instant = false;
 
 const inputClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200";
+  "w-full rounded-lg border border-gray-bg px-3 py-2 text-sm outline-none focus:border-teal focus:ring-2 ring-teal/50";
 
 type TabKey = "pending" | "confirmed" | "completed" | "closed";
 
@@ -140,8 +140,8 @@ export default async function DepartmentPage({
                 href={`/department?tab=${t.key}`}
                 className={`px-3 py-1.5 text-sm font-medium rounded-full transition ${
                   activeTab === t.key
-                    ? "bg-teal-600 text-white"
-                    : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                    ? "bg-teal text-white"
+                    : "bg-white text-navy/75 ring-1 ring-gray-bg hover:bg-gray-bg"
                 }`}
               >
                 {t.label} ({count})
@@ -169,9 +169,9 @@ export default async function DepartmentPage({
       </div>
 
       {tabAppointments.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-gray-bg p-12 text-center">
           <p className="text-4xl">📭</p>
-          <p className="mt-3 font-medium text-slate-600">
+          <p className="mt-3 font-medium text-navy/75">
             No {tab.label.toLowerCase()} appointments right now.
           </p>
         </div>
@@ -181,14 +181,14 @@ export default async function DepartmentPage({
       <section className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-xl font-bold text-navy">
               {t("trf.deptRequests", { n: transferRequests.length })}
             </h2>
-            <p className="text-sm text-slate-500">{t("trf.deptSub")}</p>
+            <p className="text-sm text-navy/55">{t("trf.deptSub")}</p>
           </div>
           <a
             href="/department/records"
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+            className="rounded-lg border border-gray-bg px-4 py-2 text-sm font-medium text-navy/75 transition hover:bg-gray-bg"
           >
             {t("dept.viewRecords")}
           </a>
@@ -198,19 +198,19 @@ export default async function DepartmentPage({
           {transferRequests.map((transfer) => (
             <div
               key={transfer.id}
-              className="rounded-2xl border border-teal-200 bg-teal-50/40 p-5"
+              className="rounded-2xl border border-aqua bg-aqua/40 p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-bold text-slate-900">
+                    <p className="font-bold text-navy">
                       {transfer.patient.name}
                     </p>
-                    <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-xs font-semibold text-teal-700">
+                    <span className="rounded-full bg-aqua px-2.5 py-0.5 text-xs font-semibold text-teal">
                       📂 {t("trf.recordsCount", { n: transfer.items.length })}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-slate-600">
+                  <p className="mt-1 text-sm text-navy/75">
                     {transfer.sourceFacility
                       ? t("trf.deptFrom", {
                           facility: transfer.sourceFacility.name,
@@ -219,15 +219,15 @@ export default async function DepartmentPage({
                     · ✉️ {transfer.patient.email}
                   </p>
                   {transfer.note && (
-                    <p className="mt-2 rounded-lg bg-white px-3 py-2 text-sm text-slate-600">
+                    <p className="mt-2 rounded-lg bg-white px-3 py-2 text-sm text-navy/75">
                       💬 {transfer.note}
                     </p>
                   )}
-                  <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
+                  <ul className="mt-3 space-y-1.5 text-sm text-navy">
                     {transfer.items.map((item) => (
                       <li
                         key={item.id}
-                        className="rounded-lg bg-white px-3 py-1.5 ring-1 ring-slate-100"
+                        className="rounded-lg bg-white px-3 py-1.5 ring-1 ring-gray-bg"
                       >
                         {item.appointment.doctor.specialty.icon}{" "}
                         {item.appointment.doctor.specialty.name} ·{" "}
@@ -266,9 +266,9 @@ export default async function DepartmentPage({
             </div>
           ))}
           {transferRequests.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+            <div className="rounded-2xl border border-dashed border-gray-bg p-10 text-center">
               <p className="text-4xl">📭</p>
-              <p className="mt-3 text-sm text-slate-400">
+              <p className="mt-3 text-sm text-navy/35">
                 {t("trf.deptEmpty")}
               </p>
             </div>
@@ -290,28 +290,28 @@ function PendingRequests({
   return (
     <div className="space-y-4">
       {requests.map((request) => (
-        <div key={request.id} className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div key={request.id} className="rounded-2xl border border-gray-bg bg-white p-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <p className="font-bold text-slate-900">{request.patient.name}</p>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+                <p className="font-bold text-navy">{request.patient.name}</p>
+                <span className="rounded-full bg-gray-bg px-2.5 py-0.5 text-xs font-medium text-navy/75">
                   {request.mode === "VIDEO" ? "🎥" : "🏥"} {APPOINTMENT_MODE_LABELS[request.mode as AppointmentMode]}
                 </span>
               </div>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-navy/75">
                 {request.doctor.specialty.icon} {request.doctor.specialty.name} ·{" "}
                 {request.doctor.name}
               </p>
-              <p className="mt-2 text-sm font-semibold text-slate-800">
+              <p className="mt-2 text-sm font-semibold text-navy">
                 📅 {formatDateUTC(request.date)} · 🕐 {request.timeSlot}
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-navy/35">
                 ✉️ {request.patient.email}
                 {request.patient.phone && ` · 📞 ${request.patient.phone}`}
               </p>
               {request.notes && (
-                <p className="mt-2 rounded-lg bg-amber-50 px-3 py-1.5 text-xs text-amber-800">
+                <p className="mt-2 rounded-lg bg-aqua px-3 py-1.5 text-xs text-navy">
                   📝 Patient note: {request.notes}
                 </p>
               )}
@@ -362,20 +362,20 @@ function AppointmentList({
   return (
     <Table head={["Patient", "Doctor", "When", "Mode", "Status", "Notes", "Actions"]}>
       {appointments.map((appt) => (
-        <tr key={appt.id} className="text-slate-700">
+        <tr key={appt.id} className="text-navy">
           <td className="px-4 py-3">
-            <p className="font-medium text-slate-900">{appt.patient.name}</p>
-            <p className="text-xs text-slate-400">{appt.patient.email}</p>
+            <p className="font-medium text-navy">{appt.patient.name}</p>
+            <p className="text-xs text-navy/35">{appt.patient.email}</p>
           </td>
           <td className="px-4 py-3">
-            <p className="font-medium text-slate-900">{appt.doctor.name}</p>
-            <p className="text-xs text-slate-400">
+            <p className="font-medium text-navy">{appt.doctor.name}</p>
+            <p className="text-xs text-navy/35">
               {appt.doctor.specialty.icon} {appt.doctor.specialty.name}
             </p>
           </td>
           <td className="px-4 py-3">
             {formatDateUTC(appt.date)}
-            <span className="text-xs text-slate-400"> · {appt.timeSlot}</span>
+            <span className="text-xs text-navy/35"> · {appt.timeSlot}</span>
           </td>
           <td className="px-4 py-3">
             {appt.mode === "VIDEO" ? "🎥" : "🏥"} {" "}
@@ -384,7 +384,7 @@ function AppointmentList({
           <td className="px-4 py-3">
             <span
               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                statusColors[appt.status] ?? "bg-slate-100 text-slate-600"
+                statusColors[appt.status] ?? "bg-gray-bg text-navy/75"
               }`}
             >
               {APPOINTMENT_STATUS_LABELS[appt.status as AppointmentStatus]}
@@ -392,9 +392,9 @@ function AppointmentList({
           </td>
           <td className="px-4 py-3">
             {appt.departmentNote ? (
-              <p className="text-xs text-slate-500">{appt.departmentNote}</p>
+              <p className="text-xs text-navy/55">{appt.departmentNote}</p>
             ) : (
-              <span className="text-xs text-slate-400">—</span>
+              <span className="text-xs text-navy/35">—</span>
             )}
           </td>
           <td className="px-4 py-3">
@@ -403,19 +403,19 @@ function AppointmentList({
                 href={appt.meetingLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-medium text-sky-700 hover:underline"
+                className="text-xs font-medium text-teal hover:underline"
               >
                 Join link ↗
               </a>
             ) : (
-              <span className="text-xs text-slate-400">—</span>
+              <span className="text-xs text-navy/35">—</span>
             )}
           </td>
         </tr>
       ))}
       {appointments.length === 0 && (
         <tr>
-          <td colSpan={7} className="px-4 py-10 text-center text-slate-400">
+          <td colSpan={7} className="px-4 py-10 text-center text-navy/35">
             No appointments in this tab.
           </td>
         </tr>
@@ -423,3 +423,4 @@ function AppointmentList({
     </Table>
   );
 }
+

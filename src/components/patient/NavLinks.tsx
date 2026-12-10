@@ -31,8 +31,8 @@ export default function NavLinks({
             onClick={onNavigate}
             className={`block rounded-full px-3 py-1.5 font-medium transition ${
               active
-                ? "bg-teal-50 text-teal-700"
-                : "text-slate-600 hover:bg-slate-100"
+                ? "bg-aqua text-teal"
+                : "text-navy/75 hover:bg-gray-bg"
             }`}
           >
             {item.label}
@@ -42,3 +42,4 @@ export default function NavLinks({
     </nav>
   );
 }
+

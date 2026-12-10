@@ -60,32 +60,32 @@ export default async function FacilityTypeListingPage({ params }: Props) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       {/* Breadcrumb */}
-      <nav className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-teal-700">
+      <nav className="text-sm text-navy/55">
+        <Link href="/" className="hover:text-teal">
           {t("common.home")}
         </Link>{" "}
         /{" "}
         <Link
           href={`/c/${country.code.toLowerCase()}`}
-          className="hover:text-teal-700"
+          className="hover:text-teal"
         >
           {countryName}
         </Link>{" "}
         /{" "}
         <Link
           href={`/c/${country.code.toLowerCase()}/${slugify(city.name)}`}
-          className="hover:text-teal-700"
+          className="hover:text-teal"
         >
           {cityName}
         </Link>{" "}
-        / <span className="text-slate-700">{typeName}</span>
+        / <span className="text-navy">{typeName}</span>
       </nav>
 
       <header className="mt-4">
-        <h1 className="text-3xl font-bold text-slate-900">
+        <h1 className="text-3xl font-bold text-navy">
           {type.icon} {t("tpage.title", { type: typeName, city: cityName })}
         </h1>
-        <p className="mt-1 text-slate-500">
+        <p className="mt-1 text-navy/55">
           {t("tpage.found", { n: facilities.length, type: typeName })}
         </p>
       </header>
@@ -110,7 +110,7 @@ export default async function FacilityTypeListingPage({ params }: Props) {
           />
         ))}
         {facilities.length === 0 && (
-          <p className="text-slate-400">
+          <p className="text-navy/35">
             {t("tpage.none", { type: typeName, city: cityName })}
           </p>
         )}

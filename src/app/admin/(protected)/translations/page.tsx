@@ -72,7 +72,7 @@ export default async function TranslationsPage({
   };
 
   const inputClass =
-    "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200";
+    "w-full rounded-lg border border-gray-bg px-3 py-2 text-sm outline-none focus:border-teal focus:ring-2 ring-teal/50";
 
   return (
     <div className="space-y-6">
@@ -82,7 +82,7 @@ export default async function TranslationsPage({
       >
         <Link
           href="/admin/languages"
-          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+          className="rounded-lg border border-gray-bg px-4 py-2 text-sm font-medium text-navy/75 transition hover:bg-gray-bg"
         >
           ← Languages
         </Link>
@@ -98,8 +98,8 @@ export default async function TranslationsPage({
             href={`/admin/translations?lang=${l.code}`}
             className={`rounded-full px-3 py-1.5 text-sm font-medium ${
               l.code === language.code
-                ? "bg-teal-600 text-white"
-                : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                ? "bg-teal text-white"
+                : "bg-white text-navy/75 ring-1 ring-gray-bg hover:bg-gray-bg"
             }`}
           >
             {l.nativeName}
@@ -109,22 +109,22 @@ export default async function TranslationsPage({
 
       {/* Translation sections */}
       {EDITABLE_TYPES.map(({ entityType, label }) => (
-        <section key={entityType} className="rounded-2xl border border-slate-200 bg-white p-5">
-          <h2 className="font-bold text-slate-900">
-            {label} <span className="text-xs font-normal text-slate-400">({sections[entityType]!.length})</span>
+        <section key={entityType} className="rounded-2xl border border-gray-bg bg-white p-5">
+          <h2 className="font-bold text-navy">
+            {label} <span className="text-xs font-normal text-navy/35">({sections[entityType]!.length})</span>
           </h2>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
             {sections[entityType]!.map((entity) => (
               <form
                 key={entity.id}
                 action={saveTranslation}
-                className="flex items-center gap-2 rounded-xl bg-slate-50 p-2"
+                className="flex items-center gap-2 rounded-xl bg-gray-bg p-2"
               >
                 <input type="hidden" name="lang" value={language.code} />
                 <input type="hidden" name="entityType" value={entityType} />
                 <input type="hidden" name="entityId" value={entity.id} />
                 <input type="hidden" name="field" value="name" />
-                <span className="min-w-0 flex-1 truncate px-1 text-sm text-slate-500">
+                <span className="min-w-0 flex-1 truncate px-1 text-sm text-navy/55">
                   {entity.label}
                 </span>
                 <input
@@ -132,7 +132,7 @@ export default async function TranslationsPage({
                   defaultValue={existingMap.get(`${entityType}:${entity.id}`) ?? ""}
                   placeholder="—"
                   dir={dir}
-                  className="w-44 shrink-0 rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200"
+                  className="w-44 shrink-0 rounded-lg border border-gray-bg px-3 py-1.5 text-sm outline-none focus:border-teal focus:ring-2 ring-teal/50"
                 />
                 <SubmitButton label="💾" />
               </form>
@@ -143,3 +143,4 @@ export default async function TranslationsPage({
     </div>
   );
 }
+

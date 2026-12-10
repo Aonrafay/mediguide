@@ -22,8 +22,8 @@ function HeartButton({
       title={filled ? on : off}
       className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition ${
         filled
-          ? "border-rose-200 bg-rose-50 text-rose-600"
-          : "border-slate-200 bg-white text-slate-500 hover:border-rose-200 hover:text-rose-500"
+          ? "border-aqua bg-aqua text-teal-dark"
+          : "border-gray-bg bg-white text-navy/55 hover:border-aqua hover:text-teal"
       } ${pending ? "opacity-60" : ""}`}
     >
       <span>{filled ? "❤️" : "🤍"}</span>

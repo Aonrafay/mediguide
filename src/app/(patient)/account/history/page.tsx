@@ -116,21 +116,21 @@ export default async function HistoryPage({
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
-      <nav className="flex items-center justify-between text-sm text-slate-500">
-        <Link href="/account" className="hover:text-teal-700">
+      <nav className="flex items-center justify-between text-sm text-navy/55">
+        <Link href="/account" className="hover:text-teal">
           {t("notif.back")}
         </Link>
         <Link
           href="/account/transfer"
-          className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium text-slate-600 transition hover:bg-slate-50"
+          className="rounded-lg border border-gray-bg px-3 py-1.5 font-medium text-navy/75 transition hover:bg-gray-bg"
         >
           {t("acct.transferLink")}
         </Link>
       </nav>
 
       <header className="mt-4">
-        <h1 className="text-3xl font-bold text-slate-900">{t("hist.title")}</h1>
-        <p className="mt-1 text-slate-500">{t("hist.sub", { name: session.name })}</p>
+        <h1 className="text-3xl font-bold text-navy">{t("hist.title")}</h1>
+        <p className="mt-1 text-navy/55">{t("hist.sub", { name: session.name })}</p>
       </header>
 
       {/* Summary counters */}
@@ -138,18 +138,18 @@ export default async function HistoryPage({
         {statCards.map((s) => (
           <div
             key={s.label}
-            className="rounded-2xl border border-slate-200 bg-white p-4 text-center"
+            className="rounded-2xl border border-gray-bg bg-white p-4 text-center"
           >
             <p className="text-xl">{s.icon}</p>
-            <p className="mt-1 text-2xl font-bold text-slate-900">{s.value}</p>
-            <p className="text-[11px] text-slate-500">{s.label}</p>
+            <p className="mt-1 text-2xl font-bold text-navy">{s.value}</p>
+            <p className="text-[11px] text-navy/55">{s.label}</p>
           </div>
         ))}
       </section>
 
       {/* Appointment record + status filters */}
       <section className="mt-10">
-        <h2 className="text-xl font-bold text-slate-900">
+        <h2 className="text-xl font-bold text-navy">
           {t("hist.apptsTitle", { n: appointments.length })}
         </h2>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -159,8 +159,8 @@ export default async function HistoryPage({
               href={f === "ALL" ? "/account/history" : `/account/history?status=${f}`}
               className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
                 active === f
-                  ? "bg-teal-600 text-white shadow-sm"
-                  : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-teal-700"
+                  ? "bg-teal text-white shadow-sm"
+                  : "bg-white text-navy/75 ring-1 ring-gray-bg hover:text-teal"
               }`}
             >
               {t(FILTER_KEY[f])}
@@ -179,9 +179,9 @@ export default async function HistoryPage({
             />
           ))}
           {filtered.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-400">
+            <p className="rounded-2xl border border-dashed border-gray-bg p-8 text-center text-navy/35">
               {t("hist.apptsEmpty")}{" "}
-              <Link href="/doctors" className="text-teal-700 hover:underline">
+              <Link href="/doctors" className="text-teal hover:underline">
                 {t("acct.findDoctor")}
               </Link>
             </p>
@@ -191,19 +191,19 @@ export default async function HistoryPage({
 
       {/* My reviews */}
       <section className="mt-12">
-        <h2 className="text-xl font-bold text-slate-900">
+        <h2 className="text-xl font-bold text-navy">
           {t("hist.reviewsTitle", { n: reviews.length })}
         </h2>
         <div className="mt-4 space-y-3">
           {reviews.map((review) => (
             <div
               key={review.id}
-              className="rounded-2xl border border-slate-200 bg-white p-5"
+              className="rounded-2xl border border-gray-bg bg-white p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Link
                   href={`/doctor/${review.doctorId}`}
-                  className="flex items-center gap-3 font-semibold text-slate-900 hover:text-teal-700"
+                  className="flex items-center gap-3 font-semibold text-navy hover:text-teal"
                 >
                   <Avatar name={review.doctor.name} size="h-9 w-9 text-xs" />
                   {review.doctor.name}
@@ -212,8 +212,8 @@ export default async function HistoryPage({
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                       review.isApproved
-                        ? "bg-emerald-100 text-emerald-700"
-                        : "bg-amber-100 text-amber-700"
+                        ? "bg-aqua text-teal-dark"
+                        : "bg-aqua text-navy"
                     }`}
                   >
                     {review.isApproved ? t("hist.approved") : t("hist.pending")}
@@ -222,9 +222,9 @@ export default async function HistoryPage({
                 </div>
               </div>
               {review.comment && (
-                <p className="mt-2 text-sm text-slate-600">“{review.comment}”</p>
+                <p className="mt-2 text-sm text-navy/75">“{review.comment}”</p>
               )}
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-navy/35">
                 {new Date(review.createdAt).toLocaleDateString("en-US", {
                   month: "short",
                   day: "numeric",
@@ -234,7 +234,7 @@ export default async function HistoryPage({
             </div>
           ))}
           {reviews.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-400">
+            <p className="rounded-2xl border border-dashed border-gray-bg p-8 text-center text-navy/35">
               {t("hist.reviewsEmpty")}
             </p>
           )}
@@ -243,7 +243,7 @@ export default async function HistoryPage({
 
       {/* Favourite doctors */}
       <section className="mt-12">
-        <h2 className="text-xl font-bold text-slate-900">
+        <h2 className="text-xl font-bold text-navy">
           {t("acct.favTitle", { n: favourites.length })}
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -251,14 +251,14 @@ export default async function HistoryPage({
             <Link
               key={fav.doctor.id}
               href={`/doctor/${fav.doctor.id}`}
-              className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-teal-300 hover:shadow-sm"
+              className="flex items-center gap-3 rounded-2xl border border-gray-bg bg-white p-4 transition hover:border-teal hover:shadow-sm"
             >
               <Avatar name={fav.doctor.name} size="h-11 w-11 text-sm" />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold text-slate-900">
+                <p className="truncate font-semibold text-navy">
                   {fav.doctor.name}
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-navy/55">
                   {fav.doctor.specialty.icon}{" "}
                   {tr("Specialty", fav.doctor.specialtyId, "name", fav.doctor.specialty.name)}{" "}
                   ·{" "}
@@ -269,7 +269,7 @@ export default async function HistoryPage({
             </Link>
           ))}
           {favourites.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-400 sm:col-span-2">
+            <p className="rounded-2xl border border-dashed border-gray-bg p-8 text-center text-navy/35 sm:col-span-2">
               {t("hist.favsEmpty")}
             </p>
           )}
@@ -279,12 +279,12 @@ export default async function HistoryPage({
       {/* Recent notifications */}
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
-          <h2 className="text-xl font-bold text-slate-900">
+          <h2 className="text-xl font-bold text-navy">
             {t("hist.notifsTitle")}
           </h2>
           <Link
             href="/account/notifications"
-            className="text-sm font-semibold text-teal-700 hover:underline"
+            className="text-sm font-semibold text-teal hover:underline"
           >
             {t("hist.viewAllNotifs")}
           </Link>
@@ -294,17 +294,17 @@ export default async function HistoryPage({
             <div
               key={n.id}
               className={`rounded-2xl border p-4 ${
-                n.isRead ? "border-slate-200 bg-white" : "border-teal-200 bg-teal-50/60"
+                n.isRead ? "border-gray-bg bg-white" : "border-aqua bg-aqua/60"
               }`}
             >
               <div className="flex items-start justify-between gap-3">
-                <p className="font-semibold text-slate-900">{n.title}</p>
+                <p className="font-semibold text-navy">{n.title}</p>
                 {!n.isRead && (
-                  <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-teal-500" />
+                  <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-aqua0" />
                 )}
               </div>
-              <p className="mt-1 text-sm text-slate-600">{n.message}</p>
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-1 text-sm text-navy/75">{n.message}</p>
+              <p className="mt-2 text-xs text-navy/35">
                 {new Date(n.createdAt).toLocaleString("en-US", {
                   month: "short",
                   day: "numeric",
@@ -315,7 +315,7 @@ export default async function HistoryPage({
             </div>
           ))}
           {notifications.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-400">
+            <p className="rounded-2xl border border-dashed border-gray-bg p-8 text-center text-navy/35">
               {t("hist.notifsEmpty")}
             </p>
           )}
@@ -324,3 +324,4 @@ export default async function HistoryPage({
     </main>
   );
 }
+

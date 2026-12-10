@@ -82,37 +82,37 @@ export default function AppointmentRow({
   return (
     <div
       className={`rounded-2xl border bg-white p-5 ${
-        highlight ? "border-teal-300 shadow-sm" : "border-slate-200"
+        highlight ? "border-teal shadow-sm" : "border-gray-bg"
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="font-bold text-slate-900">{appt.doctor.name}</p>
+            <p className="font-bold text-navy">{appt.doctor.name}</p>
             <span
               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                statusColors[appt.status] ?? "bg-slate-100 text-slate-600"
+                statusColors[appt.status] ?? "bg-gray-bg text-navy/75"
               }`}
             >
               {APPOINTMENT_STATUS_LABELS[appt.status as AppointmentStatus]}
             </span>
-            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+            <span className="rounded-full bg-gray-bg px-2.5 py-0.5 text-xs font-medium text-navy/75">
               {isVideo ? "🎥" : "🏥"}{" "}
               {APPOINTMENT_MODE_LABELS[appt.mode as AppointmentMode]}
             </span>
           </div>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-navy/55">
             {appt.doctor.specialty.icon}{" "}
             {tr("Specialty", appt.doctor.specialty.id, "name", appt.doctor.specialty.name)}{" "}
             ·{" "}
             {tr("Facility", appt.doctor.facility.id, "name", appt.doctor.facility.name)},{" "}
             {tr("City", appt.doctor.facility.city.id, "name", appt.doctor.facility.city.name)}
           </p>
-          <p className="mt-2 text-sm font-semibold text-slate-800">
+          <p className="mt-2 text-sm font-semibold text-navy">
             📅 {formatDateUTC(appt.date)} · 🕐 {appt.timeSlot}
           </p>
           {appt.notes && (
-            <p className="mt-1 text-xs text-slate-400">📝 {appt.notes}</p>
+            <p className="mt-1 text-xs text-navy/35">📝 {appt.notes}</p>
           )}
 
           {/* Approval-chain timeline */}
@@ -123,14 +123,14 @@ export default function AppointmentRow({
                   <span
                     className={`rounded-full px-2 py-0.5 font-medium ${
                       step.done
-                        ? "bg-emerald-100 text-emerald-700"
-                        : "bg-slate-100 text-slate-400"
+                        ? "bg-aqua text-teal"
+                        : "bg-gray-bg text-navy/35"
                     }`}
                   >
                     {step.done ? "✔" : "○"} {step.label}
                   </span>
                   {index < steps.length - 1 && (
-                    <span className="text-slate-300">→</span>
+                    <span className="text-navy/35">→</span>
                   )}
                 </span>
               ))}
@@ -151,13 +151,13 @@ export default function AppointmentRow({
               href={appt.meetingLink!}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-700"
+              className="rounded-lg bg-teal px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-dark"
             >
               {t("acct.joinCall")}
             </a>
           )}
           {isVideo && (appt.status === "PENDING" || appt.status === "APPROVED") && (
-            <p className="text-xs text-slate-400">{t("acct.joinHint")}</p>
+            <p className="text-xs text-navy/35">{t("acct.joinHint")}</p>
           )}
           {canCancel && (
             <form action={cancelAppointment}>
@@ -172,7 +172,7 @@ export default function AppointmentRow({
           )}
           <Link
             href={`/doctor/${appt.doctorId}`}
-            className="text-sm font-medium text-teal-700 hover:underline"
+            className="text-sm font-medium text-teal hover:underline"
           >
             {t("acct.viewDoctor")}
           </Link>

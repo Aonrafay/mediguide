@@ -29,12 +29,12 @@ export function initials(name: string) {
 /** Deterministic pastel avatar color from a name. */
 export function avatarColor(name: string) {
   const palette = [
-    "bg-teal-100 text-teal-700",
-    "bg-sky-100 text-sky-700",
-    "bg-violet-100 text-violet-700",
+    "bg-aqua text-teal",
+    "bg-aqua text-teal",
+    "bg-aqua text-teal-dark",
     "bg-rose-100 text-rose-700",
-    "bg-amber-100 text-amber-700",
-    "bg-emerald-100 text-emerald-700",
+    "bg-aqua text-navy",
+    "bg-aqua text-teal-dark",
   ];
   let hash = 0;
   for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) % 997;

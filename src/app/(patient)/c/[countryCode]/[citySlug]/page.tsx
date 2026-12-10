@@ -76,25 +76,25 @@ export default async function CityPage({ params }: Props) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       {/* Breadcrumb */}
-      <nav className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-teal-700">
+      <nav className="text-sm text-navy/55">
+        <Link href="/" className="hover:text-teal">
           {t("common.home")}
         </Link>{" "}
         /{" "}
         <Link
           href={`/c/${country.code.toLowerCase()}`}
-          className="hover:text-teal-700"
+          className="hover:text-teal"
         >
           {countryName}
         </Link>{" "}
-        / <span className="text-slate-700">{cityName}</span>
+        / <span className="text-navy">{cityName}</span>
       </nav>
 
       <header className="mt-4">
-        <h1 className="text-3xl font-bold text-slate-900">
+        <h1 className="text-3xl font-bold text-navy">
           {flagEmoji(country.code)} Healthcare in {cityName}
         </h1>
-        <p className="mt-1 text-slate-500">
+        <p className="mt-1 text-navy/55">
           {t("cty.facilitiesIn", { n: city.facilities.length })} ·{" "}
           {t("cty.doctorsCount", { n: totalDoctors })}
         </p>
@@ -102,21 +102,21 @@ export default async function CityPage({ params }: Props) {
 
       {/* Facility type filter cards */}
       <section className="mt-8">
-        <h2 className="text-xl font-bold text-slate-900">{t("cty.browseType")}</h2>
+        <h2 className="text-xl font-bold text-navy">{t("cty.browseType")}</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {availableTypes.map(({ type, name, count }) => (
             <Link
               key={type.id}
               href={`/c/${country.code.toLowerCase()}/${slugify(city.name)}/${slugify(type.name)}`}
-              className="rounded-2xl border border-slate-200 bg-white p-5 text-center transition hover:border-teal-300 hover:shadow-md"
+              className="rounded-2xl border border-gray-bg bg-white p-5 text-center transition hover:border-teal hover:shadow-md"
             >
               <p className="text-4xl">{type.icon ?? "🏢"}</p>
-              <p className="mt-2 font-bold text-slate-900">{name}</p>
-              <p className="text-sm text-slate-500">{t("cty.available", { n: count })}</p>
+              <p className="mt-2 font-bold text-navy">{name}</p>
+              <p className="text-sm text-navy/55">{t("cty.available", { n: count })}</p>
             </Link>
           ))}
           {availableTypes.length === 0 && (
-            <p className="text-slate-400">
+            <p className="text-navy/35">
               {t("cty.noFacilities", { city: cityName })}
             </p>
           )}
@@ -126,7 +126,7 @@ export default async function CityPage({ params }: Props) {
       {/* All facilities */}
       {city.facilities.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-xl font-bold text-slate-900">{t("cty.allFacilities")}</h2>
+          <h2 className="text-xl font-bold text-navy">{t("cty.allFacilities")}</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {city.facilities.map((facility) => (
               <FacilityCard

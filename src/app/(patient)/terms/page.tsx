@@ -37,20 +37,21 @@ export default async function TermsPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <p className="text-sm text-slate-400">{t("legal.back")} — <Link href="/" className="text-teal-700 hover:underline">MediGuide</Link></p>
-      <h1 className="mt-2 text-4xl font-bold text-slate-900">{t("terms.title")}</h1>
-      <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
+      <p className="text-sm text-navy/35">{t("legal.back")} — <Link href="/" className="text-teal hover:underline">MediGuide</Link></p>
+      <h1 className="mt-2 text-4xl font-bold text-navy">{t("terms.title")}</h1>
+      <p className="mt-4 rounded-xl bg-aqua px-4 py-3 text-sm text-navy">
         ⚠️ {t("legal.demoNote")}
       </p>
 
       <div className="mt-8 space-y-6">
         {SECTIONS.map((section) => (
           <section key={section.h}>
-            <h2 className="font-bold text-slate-900">{section.h}</h2>
-            <p className="mt-1 text-sm leading-relaxed text-slate-600">{section.p}</p>
+            <h2 className="font-bold text-navy">{section.h}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-navy/75">{section.p}</p>
           </section>
         ))}
       </div>
     </main>
   );
 }
+

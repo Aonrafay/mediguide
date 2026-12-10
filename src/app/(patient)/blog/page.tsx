@@ -43,19 +43,19 @@ export default async function BlogPage({
     <main className="mx-auto max-w-6xl px-4 py-12">
       <header className="text-center">
         <p className="text-4xl">📰</p>
-        <h1 className="mt-3 text-4xl font-bold text-slate-900">{t("blog.title")}</h1>
-        <p className="mt-3 text-slate-500">{t("blog.subtitle")}</p>
+        <h1 className="mt-3 text-4xl font-bold text-navy">{t("blog.title")}</h1>
+        <p className="mt-3 text-navy/55">{t("blog.subtitle")}</p>
 
         <form className="mx-auto mt-6 flex max-w-md gap-2">
           <input
             name="q"
             defaultValue={q}
             placeholder={t("blog.searchPlaceholder")}
-            className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-teal-400"
+            className="w-full rounded-xl border border-gray-bg px-4 py-2.5 text-sm outline-none focus:border-teal-400"
           />
           <button
             type="submit"
-            className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700"
+            className="rounded-xl bg-teal px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-dark"
           >
             🔍
           </button>
@@ -68,8 +68,8 @@ export default async function BlogPage({
           href="/blog"
           className={`rounded-full px-3 py-1.5 text-sm font-medium ${
             !category
-              ? "bg-teal-600 text-white"
-              : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+              ? "bg-teal text-white"
+              : "bg-white text-navy/75 ring-1 ring-gray-bg hover:bg-gray-bg"
           }`}
         >
           {t("blog.allCategories")}
@@ -80,8 +80,8 @@ export default async function BlogPage({
             href={`/blog?category=${encodeURIComponent(c)}`}
             className={`rounded-full px-3 py-1.5 text-sm font-medium ${
               category === c
-                ? "bg-teal-600 text-white"
-                : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                ? "bg-teal text-white"
+                : "bg-white text-navy/75 ring-1 ring-gray-bg hover:bg-gray-bg"
             }`}
           >
             {CATEGORY_ICONS[c] ?? "📁"} {c}
@@ -95,7 +95,7 @@ export default async function BlogPage({
           <Link
             key={post.id}
             href={`/blog/${post.slug}`}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-teal-300 hover:shadow-md"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-gray-bg bg-white transition hover:border-teal hover:shadow-md"
           >
             {post.coverImage ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -105,21 +105,21 @@ export default async function BlogPage({
                 className="h-44 w-full object-cover transition group-hover:opacity-95"
               />
             ) : (
-              <div className="flex h-44 items-center justify-center bg-gradient-to-br from-teal-100 to-teal-50 text-5xl">
+              <div className="flex h-44 items-center justify-center bg-gradient-to-br from-aqua to-aqua text-5xl">
                 {CATEGORY_ICONS[post.category] ?? "📰"}
               </div>
             )}
             <div className="flex flex-1 flex-col p-5">
-              <span className="w-fit rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-700">
+              <span className="w-fit rounded-full bg-aqua px-2.5 py-0.5 text-xs font-medium text-teal">
                 {CATEGORY_ICONS[post.category] ?? ""} {post.category}
               </span>
-              <h2 className="mt-2 font-bold text-slate-900 group-hover:text-teal-700">
+              <h2 className="mt-2 font-bold text-navy group-hover:text-teal">
                 {post.title}
               </h2>
-              <p className="mt-1 line-clamp-3 flex-1 text-sm text-slate-500">
+              <p className="mt-1 line-clamp-3 flex-1 text-sm text-navy/55">
                 {post.excerpt}
               </p>
-              <p className="mt-3 text-xs text-slate-400">
+              <p className="mt-3 text-xs text-navy/35">
                 {t("blog.by")} {post.authorName} ·{" "}
                 {post.publishedAt
                   ? new Date(post.publishedAt).toLocaleDateString("en-US", {
@@ -129,14 +129,14 @@ export default async function BlogPage({
                     })
                   : ""}
               </p>
-              <span className="mt-2 text-sm font-semibold text-teal-700">
+              <span className="mt-2 text-sm font-semibold text-teal">
                 {t("blog.readMore")}
               </span>
             </div>
           </Link>
         ))}
         {posts.length === 0 && (
-          <p className="col-span-full rounded-2xl border border-dashed border-slate-300 p-12 text-center text-slate-400">
+          <p className="col-span-full rounded-2xl border border-dashed border-gray-bg p-12 text-center text-navy/35">
             {t("blog.none")}
           </p>
         )}
@@ -144,3 +144,4 @@ export default async function BlogPage({
     </main>
   );
 }
+

@@ -80,11 +80,11 @@ export default async function AdminHomePage({
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-2xl font-bold">{ctx.countryName} Control Panel</h1>
-            <span className="rounded-full bg-teal-600 px-3 py-1 text-sm font-bold text-white">
+            <span className="rounded-full bg-teal px-3 py-1 text-sm font-bold text-white">
               {flagEmoji(ctx.countryCode)} {ctx.countryName}
             </span>
           </div>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-navy/55">
             All cities, facilities, doctors and bookings of {ctx.countryName} —{" "}
             {formatDate(new Date())}
           </p>
@@ -93,7 +93,7 @@ export default async function AdminHomePage({
         {pendingAppointments > 0 && (
           <Link
             href="/admin/appointments?status=PENDING"
-            className="block rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 transition hover:bg-amber-100"
+            className="block rounded-xl border border-aqua bg-aqua px-4 py-3 text-sm font-medium text-navy transition hover:bg-aqua"
           >
             ⏳ {pendingAppointments} appointment{pendingAppointments === 1 ? "" : "s"}{" "}
             waiting for confirmation — review now →
@@ -105,30 +105,30 @@ export default async function AdminHomePage({
             <Link
               key={s.label}
               href={s.href}
-              className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-teal-300 hover:shadow-sm"
+              className="rounded-xl border border-gray-bg bg-white p-4 transition hover:border-teal hover:shadow-sm"
             >
               <p className="text-2xl">{s.icon}</p>
-              <p className="mt-2 text-3xl font-bold text-slate-900">{s.value}</p>
-              <p className="text-xs text-slate-500">{s.label}</p>
+              <p className="mt-2 text-3xl font-bold text-navy">{s.value}</p>
+              <p className="text-xs text-navy/55">{s.label}</p>
             </Link>
           ))}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
+        <div className="rounded-xl border border-gray-bg bg-white p-6">
           <h2 className="font-semibold">Data flow — how a booking reaches this panel</h2>
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm font-medium text-slate-700">
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm font-medium text-navy">
             {["Patient", "Doctor", "Facility", "City", "Country panel"].map(
               (step, index, arr) => (
                 <span key={step} className="flex items-center gap-2">
-                  <span className="rounded-lg bg-slate-100 px-3 py-2">{step}</span>
+                  <span className="rounded-lg bg-gray-bg px-3 py-2">{step}</span>
                   {index < arr.length - 1 && (
-                    <span className="text-teal-600">→</span>
+                    <span className="text-teal">→</span>
                   )}
                 </span>
               )
             )}
           </div>
-          <p className="mt-4 rounded-lg bg-teal-50 px-3 py-2 text-sm text-teal-800">
+          <p className="mt-4 rounded-lg bg-aqua px-3 py-2 text-sm text-teal-dark">
             This panel manages <b>{ctx.countryName}</b> only. Bookings made in{" "}
             {ctx.countryName} appear here automatically; bookings in other countries
             belong to their own panels.
@@ -176,7 +176,7 @@ export default async function AdminHomePage({
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-bold">Administration Home</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-navy/55">
           Super admin — open a country to manage its cities, hospitals, doctors and
           bookings. {formatDate(new Date())}
         </p>
@@ -188,7 +188,7 @@ export default async function AdminHomePage({
       {serviceRequests > 0 && (
         <Link
           href="/admin/requests"
-          className="block rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm font-medium text-violet-800 transition hover:bg-violet-100"
+          className="block rounded-xl border border-aqua bg-aqua px-4 py-3 text-sm font-medium text-teal-dark transition hover:bg-aqua"
         >
           💼 {serviceRequests} new partner service request{serviceRequests === 1 ? "" : "s"} —
           review now →
@@ -196,7 +196,7 @@ export default async function AdminHomePage({
       )}
 
       {pendingCount > 0 && (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
+        <p className="rounded-xl border border-aqua bg-aqua px-4 py-3 text-sm font-medium text-navy">
           ⏳ {pendingCount} appointment{pendingCount === 1 ? "" : "s"} pending across
           the platform — open the country panel to review.
         </p>
@@ -206,8 +206,8 @@ export default async function AdminHomePage({
       <section>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">Countries</h2>
-            <p className="text-sm text-slate-500">
+            <h2 className="text-xl font-bold text-navy">Countries</h2>
+            <p className="text-sm text-navy/55">
               Click a country to open its control panel
             </p>
           </div>
@@ -233,7 +233,7 @@ export default async function AdminHomePage({
           {countries.map((country) => (
             <div
               key={country.id}
-              className="relative rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-md"
+              className="relative rounded-2xl border border-gray-bg bg-white p-5 transition hover:border-teal hover:shadow-md"
             >
               {/* Whole-card button enters the panel */}
               <form action={selectAdminCountry}>
@@ -244,20 +244,20 @@ export default async function AdminHomePage({
                   title={`Open ${country.name} panel`}
                 >
                   <span className="text-4xl">{flagEmoji(country.code)}</span>
-                  <p className="mt-2 text-lg font-bold text-slate-900">
+                  <p className="mt-2 text-lg font-bold text-navy">
                     {country.name}
                     {!country.isActive && (
-                      <span className="ms-2 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-500">
+                      <span className="ms-2 rounded-full bg-gray-bg px-2 py-0.5 text-xs text-navy/55">
                         inactive
                       </span>
                     )}
                   </p>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-navy/55">
                     {country._count.cities} cities ·{" "}
                     {facilitiesByCountry.get(country.id) ?? 0} facilities ·{" "}
                     {doctorsByCountry.get(country.id) ?? 0} doctors
                   </p>
-                  <span className="mt-2 inline-block text-sm font-semibold text-teal-700">
+                  <span className="mt-2 inline-block text-sm font-semibold text-teal">
                     Open panel →
                   </span>
                 </button>
@@ -295,7 +295,7 @@ export default async function AdminHomePage({
             </div>
           ))}
           {countries.length === 0 && (
-            <p className="col-span-full rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-400">
+            <p className="col-span-full rounded-2xl border border-dashed border-gray-bg p-10 text-center text-navy/35">
               No countries yet — add the first one with ＋ Add Country.
             </p>
           )}
@@ -304,19 +304,19 @@ export default async function AdminHomePage({
 
       {/* Global tools */}
       <section>
-        <h2 className="text-xl font-bold text-slate-900">Global tools</h2>
-        <p className="text-sm text-slate-500">
+        <h2 className="text-xl font-bold text-navy">Global tools</h2>
+        <p className="text-sm text-navy/55">
           Platform-wide settings — shared by every country
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {GLOBAL_TOOLS.map((tool) => (            <Link
               key={tool.href}
               href={tool.href}
-              className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-md"
+              className="rounded-2xl border border-gray-bg bg-white p-5 transition hover:border-teal hover:shadow-md"
             >
               <p className="text-3xl">{tool.icon}</p>
-              <p className="mt-2 font-bold text-slate-900">{tool.label}</p>
-              <p className="text-xs text-slate-500">{tool.desc}</p>
+              <p className="mt-2 font-bold text-navy">{tool.label}</p>
+              <p className="text-xs text-navy/55">{tool.desc}</p>
             </Link>
           ))}
         </div>
@@ -324,3 +324,4 @@ export default async function AdminHomePage({
     </div>
   );
 }
+

@@ -39,20 +39,20 @@ export default async function CountryPage({ params }: Props) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       {/* Breadcrumb */}
-      <nav className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-teal-700">
+      <nav className="text-sm text-navy/55">
+        <Link href="/" className="hover:text-teal">
           {t("common.home")}
         </Link>{" "}
-        / <span className="text-slate-700">{countryName}</span>
+        / <span className="text-navy">{countryName}</span>
       </nav>
 
       <header className="mt-4 flex items-center gap-4">
         <span className="text-6xl">{flagEmoji(country.code)}</span>
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">
+          <h1 className="text-3xl font-bold text-navy">
             Healthcare in {countryName}
           </h1>
-          <p className="mt-1 text-slate-500">
+          <p className="mt-1 text-navy/55">
             {t("cty.citiesIn", { n: country.cities.length })}
           </p>
         </div>
@@ -63,18 +63,18 @@ export default async function CountryPage({ params }: Props) {
           <Link
             key={city.id}
             href={`/c/${country.code.toLowerCase()}/${slugify(city.name)}`}
-            className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-md"
+            className="rounded-2xl border border-gray-bg bg-white p-5 transition hover:border-teal hover:shadow-md"
           >
-            <p className="text-xl font-bold text-slate-900">
+            <p className="text-xl font-bold text-navy">
               🏙️ {tr("City", city.id, "name", city.name)}
             </p>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-navy/55">
               {t("cty.facilitiesIn", { n: city._count.facilities })}
             </p>
           </Link>
         ))}
         {country.cities.length === 0 && (
-          <p className="text-slate-400">No cities available yet.</p>
+          <p className="text-navy/35">No cities available yet.</p>
         )}
       </div>
     </main>

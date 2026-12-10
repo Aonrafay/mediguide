@@ -27,17 +27,17 @@ export default async function PatientHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-gray-bg bg-white/95 shadow-sm backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 font-bold text-slate-900">
+        <Link href="/" className="flex items-center gap-2 font-bold text-navy">
           <span className="text-2xl">🏥</span>
           <span className="text-lg">MediGuide</span>
         </Link>
 
         {/* Global search — lands on the doctors directory */}
         <form action="/doctors" className="ms-auto hidden max-w-sm flex-1 md:block">
-          <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 focus-within:border-teal-400 focus-within:bg-white">
-            <span className="text-slate-400">🔍</span>
+          <div className="flex items-center gap-2 rounded-full border border-gray-bg bg-gray-bg px-4 py-1.5 focus-within:border-teal focus-within:bg-white">
+            <span className="text-navy/35">🔍</span>
             <input
               name="q"
               placeholder={t("nav.searchPlaceholder")}
@@ -60,18 +60,18 @@ export default async function PatientHeader() {
                 <Link
                   href="/account/notifications"
                   title={t("notif.title")}
-                  className="relative rounded-full px-2.5 py-1.5 text-slate-600 transition hover:bg-slate-100"
+                  className="relative rounded-full px-2.5 py-1.5 text-navy/75 transition hover:bg-gray-bg"
                 >
                   🔔
                 </Link>
               )}
-              <span className="rounded-full bg-teal-50 px-3 py-1.5 font-medium text-teal-700">
+              <span className="rounded-full bg-aqua px-3 py-1.5 font-medium text-teal">
                 {session.name.split(" ")[0]}
               </span>
               <form action={logout}>
                 <button
                   type="submit"
-                  className="rounded-full px-3 py-1.5 font-medium text-slate-500 transition hover:bg-slate-100"
+                  className="rounded-full px-3 py-1.5 font-medium text-navy/55 transition hover:bg-gray-bg"
                 >
                   {t("nav.signOut")}
                 </button>
@@ -81,13 +81,13 @@ export default async function PatientHeader() {
             <>
               <Link
                 href="/login"
-                className="rounded-full px-3 py-1.5 font-medium text-slate-600 transition hover:bg-slate-100"
+                className="rounded-full px-3 py-1.5 font-medium text-navy/75 transition hover:bg-gray-bg"
               >
                 {t("nav.signIn")}
               </Link>
               <Link
                 href="/register"
-                className="rounded-full bg-teal-600 px-4 py-1.5 font-semibold text-white transition hover:bg-teal-700"
+                className="rounded-full bg-teal px-4 py-1.5 font-semibold text-white transition hover:bg-teal-dark"
               >
                 {t("nav.register")}
               </Link>
@@ -107,7 +107,7 @@ export default async function PatientHeader() {
               registerLabel={t("nav.register")}
               myAppointmentsLabel={t("nav.myAppointments")}
             >
-              <div className="border-t border-slate-100 pt-3">
+              <div className="border-t border-gray-bg pt-3">
                 <LanguageSwitcher
                   languages={languages}
                   current={locale}
@@ -147,18 +147,18 @@ function MobilePanel({
       {session?.role === "PATIENT" && (
         <Link
           href="/account"
-          className="block rounded-full px-3 py-1.5 font-medium text-slate-600 hover:bg-slate-100"
+          className="block rounded-full px-3 py-1.5 font-medium text-navy/75 hover:bg-gray-bg"
         >
           {myAppointmentsLabel}
         </Link>
       )}
       {children}
-      <div className="border-t border-slate-100 pt-3">
+      <div className="border-t border-gray-bg pt-3">
         {session ? (
           <form action={logout}>
             <button
               type="submit"
-              className="block w-full rounded-full px-3 py-1.5 text-start font-medium text-slate-500 hover:bg-slate-100"
+              className="block w-full rounded-full px-3 py-1.5 text-start font-medium text-navy/55 hover:bg-gray-bg"
             >
               {signOutLabel}
             </button>
@@ -167,13 +167,13 @@ function MobilePanel({
           <div className="flex items-center gap-2">
             <Link
               href="/login"
-              className="flex-1 rounded-full px-3 py-1.5 text-center font-medium text-slate-600 ring-1 ring-slate-200"
+              className="flex-1 rounded-full px-3 py-1.5 text-center font-medium text-navy/75 ring-1 ring-gray-bg"
             >
               {signInLabel}
             </Link>
             <Link
               href="/register"
-              className="flex-1 rounded-full bg-teal-600 px-3 py-1.5 text-center font-semibold text-white"
+              className="flex-1 rounded-full bg-teal px-3 py-1.5 text-center font-semibold text-white"
             >
               {registerLabel}
             </Link>

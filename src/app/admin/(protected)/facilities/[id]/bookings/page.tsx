@@ -104,7 +104,7 @@ export default async function FacilityBookingsPage({
       >
         <Link
           href={`/admin/facilities/${id}`}
-          className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+          className="rounded-lg border border-gray-bg px-3 py-1.5 text-sm font-medium text-navy/75 transition hover:bg-gray-bg"
         >
           ← Back to facility
         </Link>
@@ -113,22 +113,22 @@ export default async function FacilityBookingsPage({
       <ErrorBanner message={error} />
 
       {/* Facility info */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5">
+      <div className="rounded-xl border border-gray-bg bg-white p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="font-medium text-slate-900">{facility.name}</p>
-            <p className="text-xs text-slate-500">
+            <p className="font-medium text-navy">{facility.name}</p>
+            <p className="text-xs text-navy/55">
               {facility.type.icon} {facility.type.name} · 📍 {facility.address}
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-navy/55">
               🏙️ {facility.city.name}, {facility.city.country.name}
             </p>
           </div>
           <div className="text-right">
-            <p className="text-2xl font-bold text-slate-900">
+            <p className="text-2xl font-bold text-navy">
               {appointments.length}
             </p>
-            <p className="text-xs text-slate-500">total bookings</p>
+            <p className="text-xs text-navy/55">total bookings</p>
           </div>
         </div>
       </div>
@@ -145,8 +145,8 @@ export default async function FacilityBookingsPage({
             }
             className={`rounded-full px-3 py-1.5 text-sm font-medium ${
               statusFilter === f
-                ? "bg-teal-600 text-white"
-                : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                ? "bg-teal text-white"
+                : "bg-white text-navy/75 ring-1 ring-gray-bg hover:bg-gray-bg"
             }`}
           >
             {f === "ALL" ? "All" : APPOINTMENT_STATUS_LABELS[f]}
@@ -156,26 +156,26 @@ export default async function FacilityBookingsPage({
 
       {/* Doctors with their appointments */}
       {byDoctor.size === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-gray-bg p-12 text-center">
           <p className="text-4xl">📅</p>
-          <p className="mt-3 font-medium text-slate-600">
+          <p className="mt-3 font-medium text-navy/75">
             No appointments{statusFilter === "ALL" ? " yet" : ` with status ${statusFilter}`}.
           </p>
         </div>
       ) : (
         <div className="space-y-6">
           {Array.from(byDoctor.entries()).map(([doctorId, { doctor, appts }]) => (
-            <section key={doctorId} className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+            <section key={doctorId} className="rounded-xl border border-gray-bg bg-white overflow-hidden">
+              <div className="px-4 py-3 border-b border-gray-bg bg-gray-bg flex items-center justify-between">
                 <div>
-                  <p className="font-semibold text-slate-900">{doctor.name}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="font-semibold text-navy">{doctor.name}</p>
+                  <p className="text-xs text-navy/55">
                     {doctor.specialty.icon} {doctor.specialty.name} · {appts.length} booking{appts.length === 1 ? "" : "s"}
                   </p>
                 </div>
                 <Link
                   href={`/admin/doctors/${doctorId}/availability`}
-                  className="text-xs text-teal-700 hover:underline"
+                  className="text-xs text-teal hover:underline"
                 >
                   Manage availability
                 </Link>
@@ -184,14 +184,14 @@ export default async function FacilityBookingsPage({
                 head={["Patient", "When", "Mode", "Status", "Video", "Actions"]}
               >
                 {appts.map((appt) => (
-                  <tr key={appt.id} className="text-slate-700">
+                  <tr key={appt.id} className="text-navy">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-slate-900">{appt.patient.name}</p>
-                      <p className="text-xs text-slate-400">{appt.patient.email}</p>
+                      <p className="font-medium text-navy">{appt.patient.name}</p>
+                      <p className="text-xs text-navy/35">{appt.patient.email}</p>
                     </td>
                     <td className="px-4 py-3">
                       {formatDateUTC(appt.date)}
-                      <span className="text-xs text-slate-400"> · {appt.timeSlot}</span>
+                      <span className="text-xs text-navy/35"> · {appt.timeSlot}</span>
                     </td>
                     <td className="px-4 py-3">
                       {appt.mode === "VIDEO" ? "🎥" : "🏥"} {" "}
@@ -200,7 +200,7 @@ export default async function FacilityBookingsPage({
                     <td className="px-4 py-3">
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                          statusColors[appt.status] ?? "bg-slate-100 text-slate-600"
+                          statusColors[appt.status] ?? "bg-gray-bg text-navy/75"
                         }`}
                       >
                         {APPOINTMENT_STATUS_LABELS[appt.status as AppointmentStatus]}
@@ -212,12 +212,12 @@ export default async function FacilityBookingsPage({
                           href={appt.meetingLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-medium text-sky-700 hover:underline"
+                          className="text-xs font-medium text-teal hover:underline"
                         >
                           Join link ↗
                         </a>
                       ) : (
-                        <span className="text-xs text-slate-400">—</span>
+                        <span className="text-xs text-navy/35">—</span>
                       )}
                     </td>
                     <td className="px-4 py-3">
@@ -231,7 +231,7 @@ export default async function FacilityBookingsPage({
                           />
                         )}
                         {appt.status === "APPROVED" && (
-                          <span className="rounded-lg bg-violet-50 px-2.5 py-1 font-medium text-violet-700 ring-1 ring-violet-200">
+                          <span className="rounded-lg bg-aqua px-2.5 py-1 font-medium text-teal-dark ring-1 ring-teal/50">
                             ⏳ Awaiting facility
                           </span>
                         )}
@@ -258,7 +258,7 @@ export default async function FacilityBookingsPage({
                           <StatusButton id={appt.id} action="cancel" label="Cancel" red />
                         )}
                         {(appt.status === "COMPLETED" || appt.status === "CANCELLED") && (
-                          <span className="text-slate-400">No actions</span>
+                          <span className="text-navy/35">No actions</span>
                                                     )}
                       </div>
                     </td>
@@ -266,7 +266,7 @@ export default async function FacilityBookingsPage({
                 ))}
                 {appts.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-4 py-10 text-center text-slate-400">
+                    <td colSpan={6} className="px-4 py-10 text-center text-navy/35">
                       No appointments for this doctor.
                     </td>
                   </tr>
@@ -296,12 +296,12 @@ function StatusButton({
   blue?: boolean;
 }) {
   const color = green
-    ? "text-emerald-700 ring-emerald-200 hover:bg-emerald-50"
+    ? "text-teal-dark ring-teal/50 hover:bg-aqua"
     : red
       ? "text-rose-700 ring-rose-200 hover:bg-rose-50"
       : blue
-        ? "text-sky-700 ring-sky-200 hover:bg-sky-50"
-        : "text-slate-700 ring-slate-200 hover:bg-slate-50";
+        ? "text-teal ring-teal/50 hover:bg-aqua"
+        : "text-navy ring-gray-bg hover:bg-gray-bg";
   return (
     <form action={updateAppointmentStatus}>
       <input type="hidden" name="id" value={id} />

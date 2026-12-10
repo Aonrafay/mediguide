@@ -19,11 +19,11 @@ export default async function AboutPage() {
   return (
     <main>
       {/* Hero */}
-      <section className="bg-gradient-to-b from-teal-700 to-teal-600 text-white">
+      <section className="bg-gradient-to-b from-teal-dark to-teal text-white">
         <div className="mx-auto max-w-4xl px-4 py-16 text-center">
           <span className="text-5xl">🏥</span>
           <h1 className="mt-4 text-4xl font-bold sm:text-5xl">{t("about.title")}</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-teal-50">
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-white">
             {t("about.subtitle")}
           </p>
         </div>
@@ -32,21 +32,21 @@ export default async function AboutPage() {
       {/* Mission + Vision */}
       <section className="mx-auto max-w-5xl px-4 py-14">
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="rounded-2xl border border-gray-bg bg-white p-6">
             <p className="text-3xl">🎯</p>
-            <h2 className="mt-2 text-xl font-bold text-slate-900">
+            <h2 className="mt-2 text-xl font-bold text-navy">
               {t("about.missionTitle")}
             </h2>
-            <p className="mt-2 leading-relaxed text-slate-600">
+            <p className="mt-2 leading-relaxed text-navy/75">
               {t("about.missionText")}
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="rounded-2xl border border-gray-bg bg-white p-6">
             <p className="text-3xl">🌟</p>
-            <h2 className="mt-2 text-xl font-bold text-slate-900">
+            <h2 className="mt-2 text-xl font-bold text-navy">
               {t("about.visionTitle")}
             </h2>
-            <p className="mt-2 leading-relaxed text-slate-600">
+            <p className="mt-2 leading-relaxed text-navy/75">
               {t("about.visionText")}
             </p>
           </div>
@@ -56,7 +56,7 @@ export default async function AboutPage() {
       {/* Live stats */}
       <section className="bg-white py-14">
         <div className="mx-auto max-w-5xl px-4 text-center">
-          <h2 className="text-2xl font-bold text-slate-900">{t("about.statsTitle")}</h2>
+          <h2 className="text-2xl font-bold text-navy">{t("about.statsTitle")}</h2>
           <div className="mt-8 flex flex-wrap justify-center gap-x-12 gap-y-6">
             {[
               { label: t("stat.countries"), value: countryCount, icon: "🌍" },
@@ -66,8 +66,8 @@ export default async function AboutPage() {
             ].map((s) => (
               <div key={s.label}>
                 <p className="text-3xl">{s.icon}</p>
-                <p className="mt-1 text-3xl font-bold text-teal-700">{s.value}</p>
-                <p className="text-sm text-slate-500">{s.label}</p>
+                <p className="mt-1 text-3xl font-bold text-teal">{s.value}</p>
+                <p className="text-sm text-navy/55">{s.label}</p>
               </div>
             ))}
           </div>
@@ -76,7 +76,7 @@ export default async function AboutPage() {
 
       {/* How it works */}
       <section className="mx-auto max-w-5xl px-4 py-14">
-        <h2 className="text-center text-2xl font-bold text-slate-900">
+        <h2 className="text-center text-2xl font-bold text-navy">
           {t("about.howTitle")}
         </h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -87,11 +87,11 @@ export default async function AboutPage() {
           ].map((step) => (
             <div
               key={step.title}
-              className="rounded-2xl border border-slate-100 bg-white p-6 text-center"
+              className="rounded-2xl border border-gray-bg bg-white p-6 text-center"
             >
               <p className="text-4xl">{step.icon}</p>
-              <p className="mt-3 font-bold text-slate-900">{step.title}</p>
-              <p className="mt-1 text-sm text-slate-500">{step.text}</p>
+              <p className="mt-3 font-bold text-navy">{step.title}</p>
+              <p className="mt-1 text-sm text-navy/55">{step.text}</p>
             </div>
           ))}
         </div>
@@ -100,7 +100,7 @@ export default async function AboutPage() {
       {/* Values */}
       <section className="bg-white py-14">
         <div className="mx-auto max-w-5xl px-4">
-          <h2 className="text-center text-2xl font-bold text-slate-900">
+          <h2 className="text-center text-2xl font-bold text-navy">
             {t("about.valuesTitle")}
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -111,8 +111,8 @@ export default async function AboutPage() {
             ].map((value) => (
               <div key={value.title}>
                 <p className="text-3xl">{value.icon}</p>
-                <p className="mt-2 font-bold text-slate-900">{value.title}</p>
-                <p className="mt-1 text-sm text-slate-500">{value.text}</p>
+                <p className="mt-2 font-bold text-navy">{value.title}</p>
+                <p className="mt-1 text-sm text-navy/55">{value.text}</p>
               </div>
             ))}
           </div>
@@ -121,12 +121,12 @@ export default async function AboutPage() {
 
       {/* CTA */}
       <section className="mx-auto max-w-5xl px-4 py-14">
-        <div className="rounded-3xl bg-gradient-to-r from-teal-600 to-teal-500 p-10 text-center text-white">
+        <div className="rounded-3xl bg-gradient-to-r from-teal to-teal-dark p-10 text-center text-white">
           <h2 className="text-2xl font-bold">{t("about.ctaTitle")}</h2>
-          <p className="mx-auto mt-2 max-w-xl text-teal-50">{t("about.ctaText")}</p>
+          <p className="mx-auto mt-2 max-w-xl text-white">{t("about.ctaText")}</p>
           <Link
             href="/contact"
-            className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-teal-700 shadow transition hover:bg-teal-50"
+            className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-teal shadow transition hover:bg-aqua"
           >
             {t("about.ctaButton")}
           </Link>
@@ -135,3 +135,4 @@ export default async function AboutPage() {
     </main>
   );
 }
+

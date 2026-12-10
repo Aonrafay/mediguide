@@ -5,53 +5,52 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-navy: #071b2b;
+  --color-navy-dark: #030e16;
+  --color-teal: #167d8d;
+  --color-teal-dark: #0e5a66;
+  --color-aqua: #b9e4e8;
+  --color-gray-bg: #eeeeee;
 }
 
 body {
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: #eeeeee;
+  color: #071b2b;
 }
 
 /* ============================================================
    Dark theme override layer
    The .dark class is set on <html> from the mg_theme cookie.
-   These unlayered rules re-map the neutral palette globally,
-   so every page (patient + admin) gets dark mode without
-   sprinkling dark: variants on hundreds of elements.
-   Accent colors (teal/sky/amber buttons & badges) are chosen
-   to read well on dark surfaces already.
+   Re-maps the neutral palette to the new brand scheme:
+   #071b2b navy, #167d8d teal, #b9e4e8 aqua, #eeeeee gray-bg
    ============================================================ */
 
+/* Light theme base (applied to body above) */
+
+/* Dark theme surfaces */
 .dark body {
-  background-color: #0b1424;
-  color: #e6edf7;
+  background-color: #071b2b;
+  color: #eeeeee;
 }
 
-/* Surfaces */
-.dark .bg-white { background-color: #0f1b2d; }
-.dark .bg-white\/95 { background-color: rgba(15, 27, 45, 0.95); }
-.dark .bg-slate-50 { background-color: #101c30; }
-.dark .bg-slate-100 { background-color: #1a2942; }
-.dark .bg-slate-200 { background-color: #23324d; }
+.dark .bg-white { background-color: #0a253a; }
+.dark .bg-white\/95 { background-color: rgba(10, 37, 58, 0.95); }
+.dark .bg-gray-bg { background-color: #0a253a; }
+.dark .bg-aqua { background-color: #167d8d; }
 
 /* Borders + dividers + rings */
-.dark .border-slate-100 { border-color: #1b2740; }
-.dark .border-slate-200 { border-color: #23324d; }
-.dark .border-slate-300 { border-color: #2c3d5c; }
-.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #1b2740; }
-.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #23324d; }
-.dark .ring-slate-200 { --tw-ring-color: #23324d; }
-.dark .ring-slate-100 { --tw-ring-color: #1b2740; }
+.dark .border-gray-bg { border-color: #1a354a; }
+.dark .divide-gray-bg > :not([hidden]) ~ :not([hidden]) { border-color: #1a354a; }
+.dark .ring-gray-bg { --tw-ring-color: #1a354a; }
 
-/* Text */
-.dark .text-slate-900 { color: #e8eefb; }
-.dark .text-slate-800 { color: #dde6f3; }
-.dark .text-slate-700 { color: #c6d1e2; }
-.dark .text-slate-600 { color: #a3b3c9; }
-.dark .text-slate-500 { color: #8fa1ba; }
-.dark .text-slate-400 { color: #7085a3; }
-.dark .text-slate-300 { color: #5b7090; }
+/* Text (dark mode — light text on navy) */
+.dark .text-navy { color: #eeeeee; }
+.dark .text-navy\/75 { color: rgba(238, 238, 238, 0.75); }
+.dark .text-navy\/55 { color: rgba(238, 238, 238, 0.55); }
+.dark .text-navy\/35 { color: rgba(238, 238, 238, 0.35); }
 
-/* Soft accent surfaces */
+/* Soft accent surfaces (dark) */
 .dark .bg-teal-50 { background-color: #0d2f33; }
 .dark .bg-teal-100 { background-color: #114247; }
 .dark .bg-sky-50 { background-color: #0d2740; }
@@ -65,30 +64,29 @@ body {
 .dark .bg-violet-100 { background-color: #251a3d; }
 .dark .bg-teal-50\/60 { background-color: rgba(13, 47, 51, 0.6); }
 
-/* Hover states that would otherwise flash light */
-.dark .hover\:bg-slate-50:hover { background-color: #1a2942; }
-.dark .hover\:bg-slate-100:hover { background-color: #23324d; }
+/* Hover states (dark) */
+.dark .hover\:bg-gray-bg:hover { background-color: #0a253a; }
 .dark .hover\:bg-teal-50:hover { background-color: #114247; }
 .dark .hover\:bg-emerald-50:hover { background-color: #124333; }
 .dark .hover\:bg-rose-50:hover { background-color: #481b26; }
 .dark .hover\:bg-amber-50:hover { background-color: #453514; }
 .dark .hover\:bg-sky-50:hover { background-color: #123a5c; }
-.dark .focus-within\:bg-white:focus-within { background-color: #0f1b2d; }
+.dark .focus-within\:bg-white:focus-within { background-color: #0a253a; }
 
-/* Form controls */
+/* Form controls (dark) */
 .dark input,
 .dark textarea,
 .dark select {
-  background-color: #13223a;
-  color: #e8eefb;
+  background-color: #0a253a;
+  color: #eeeeee;
 }
 .dark input::placeholder,
 .dark textarea::placeholder {
-  color: #64809f;
+  color: #8fb3c0;
 }
 .dark select option {
-  background-color: #13223a;
-  color: #e8eefb;
+  background-color: #0a253a;
+  color: #eeeeee;
 }
 
 /* Skeletons */

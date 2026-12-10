@@ -13,7 +13,7 @@ export default function LoginForm({ redirectTo }: { redirectTo?: string }) {
       <input type="hidden" name="redirectTo" value={redirectTo ?? ""} />
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="email" className="block text-sm font-medium text-navy">
           Email
         </label>
         <input
@@ -23,12 +23,12 @@ export default function LoginForm({ redirectTo }: { redirectTo?: string }) {
           required
           autoComplete="email"
           placeholder="admin@mediguide.com"
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200"
+          className="mt-1 w-full rounded-lg border border-gray-bg px-3 py-2 text-sm outline-none focus:border-teal focus:ring-2 ring-teal/50"
         />
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="password" className="block text-sm font-medium text-navy">
           Password
         </label>
         <input
@@ -38,7 +38,7 @@ export default function LoginForm({ redirectTo }: { redirectTo?: string }) {
           required
           autoComplete="current-password"
           placeholder="••••••••"
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200"
+          className="mt-1 w-full rounded-lg border border-gray-bg px-3 py-2 text-sm outline-none focus:border-teal focus:ring-2 ring-teal/50"
         />
       </div>
 
@@ -51,10 +51,11 @@ export default function LoginForm({ redirectTo }: { redirectTo?: string }) {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full rounded-lg bg-teal-600 px-4 py-2.5 font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
+        className="w-full rounded-lg bg-teal px-4 py-2.5 font-semibold text-white transition hover:bg-teal-dark disabled:opacity-60"
       >
         {isPending ? "Signing in…" : "Sign in"}
       </button>
     </form>
   );
 }
+

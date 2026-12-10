@@ -149,20 +149,20 @@ export default async function AdminUsersPage({
 
       <Table head={["User", "Role", "Scope", "Activity", "Joined", "Actions"]}>
         {users.map((user) => (
-          <tr key={user.id} className="text-slate-700">
+          <tr key={user.id} className="text-navy">
             <td className="px-4 py-3">
-              <p className="font-medium text-slate-900">{user.name}</p>
-              <p className="text-xs text-slate-400">{user.email}</p>
-              {user.phone && <p className="text-xs text-slate-400">📞 {user.phone}</p>}
+              <p className="font-medium text-navy">{user.name}</p>
+              <p className="text-xs text-navy/35">{user.email}</p>
+              {user.phone && <p className="text-xs text-navy/35">📞 {user.phone}</p>}
             </td>
             <td className="px-4 py-3">
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                   user.role === "ADMIN"
-                    ? "bg-violet-100 text-violet-700"
+                    ? "bg-aqua text-teal-dark"
                     : user.role === "DOCTOR"
-                      ? "bg-sky-100 text-sky-700"
-                      : "bg-teal-100 text-teal-700"
+                      ? "bg-aqua text-teal"
+                      : "bg-aqua text-teal"
                 }`}
               >
                 {user.role}
@@ -171,25 +171,25 @@ export default async function AdminUsersPage({
             <td className="px-4 py-3 text-xs">
               {user.role === "ADMIN" ? (
                 user.country ? (
-                  <span className="rounded-full bg-teal-600 px-2.5 py-0.5 font-semibold text-white">
+                  <span className="rounded-full bg-teal px-2.5 py-0.5 font-semibold text-white">
                     {user.country.name} panel
                   </span>
                 ) : (
-                  <span className="font-medium text-violet-700">Global (super)</span>
+                  <span className="font-medium text-teal-dark">Global (super)</span>
                 )
               ) : user.role === "DEPARTMENT" ? (
                 user.facility ? (
-                  <span className="rounded-full bg-sky-600 px-2.5 py-0.5 font-semibold text-white">
+                  <span className="rounded-full bg-teal px-2.5 py-0.5 font-semibold text-white">
                     {user.facility.type.icon} {user.facility.name}
                   </span>
                 ) : (
                   <span className="text-rose-600">⚠ No facility</span>
                 )
               ) : (
-                <span className="text-slate-400">—</span>
+                <span className="text-navy/35">—</span>
               )}
             </td>
-            <td className="px-4 py-3 text-xs text-slate-500">
+            <td className="px-4 py-3 text-xs text-navy/55">
               {user.role === "PATIENT" && `${user._count.appointments} appointment(s) · ${user._count.reviews} review(s)`}
               {user.role === "DEPARTMENT" && "Confirms bookings for its facility"}
               {user.role === "DOCTOR" && "Doctor profile"}
@@ -252,3 +252,4 @@ export default async function AdminUsersPage({
     </div>
   );
 }
+

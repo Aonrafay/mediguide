@@ -15,7 +15,7 @@ export default function RegisterForm({ redirectTo }: { redirectTo?: string }) {
       <input type="hidden" name="redirectTo" value={redirectTo ?? ""} />
 
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="name" className="block text-sm font-medium text-navy">
           Full name
         </label>
         <input
@@ -24,12 +24,12 @@ export default function RegisterForm({ redirectTo }: { redirectTo?: string }) {
           required
           autoComplete="name"
           placeholder="Ali Raza"
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200"
+          className="mt-1 w-full rounded-lg border border-gray-bg px-3 py-2 text-sm outline-none focus:border-teal focus:ring-2 ring-teal/50"
         />
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="email" className="block text-sm font-medium text-navy">
           Email
         </label>
         <input
@@ -39,12 +39,12 @@ export default function RegisterForm({ redirectTo }: { redirectTo?: string }) {
           required
           autoComplete="email"
           placeholder="you@example.com"
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200"
+          className="mt-1 w-full rounded-lg border border-gray-bg px-3 py-2 text-sm outline-none focus:border-teal focus:ring-2 ring-teal/50"
         />
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="password" className="block text-sm font-medium text-navy">
           Password
         </label>
         <input
@@ -55,7 +55,7 @@ export default function RegisterForm({ redirectTo }: { redirectTo?: string }) {
           minLength={8}
           autoComplete="new-password"
           placeholder="At least 8 characters"
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200"
+          className="mt-1 w-full rounded-lg border border-gray-bg px-3 py-2 text-sm outline-none focus:border-teal focus:ring-2 ring-teal/50"
         />
       </div>
 
@@ -68,17 +68,18 @@ export default function RegisterForm({ redirectTo }: { redirectTo?: string }) {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full rounded-lg bg-teal-600 px-4 py-2.5 font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
+        className="w-full rounded-lg bg-teal px-4 py-2.5 font-semibold text-white transition hover:bg-teal-dark disabled:opacity-60"
       >
         {isPending ? "Creating account…" : "Create account"}
       </button>
 
-      <p className="text-center text-sm text-slate-500">
+      <p className="text-center text-sm text-navy/55">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-teal-700 hover:underline">
+        <Link href="/login" className="font-medium text-teal hover:underline">
           Sign in
         </Link>
       </p>
     </form>
   );
 }
+

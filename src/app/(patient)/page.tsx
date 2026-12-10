@@ -84,12 +84,12 @@ export default async function HomePage() {
   return (
     <main>
       {/* Hero */}
-      <section className="bg-gradient-to-b from-teal-700 to-teal-600 text-white">
+      <section className="bg-gradient-to-b from-teal-dark to-teal text-white">
         <div className="mx-auto max-w-6xl px-4 py-20 text-center">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
             {t("home.heroTitle")}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-teal-50">
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-white">
             {t("home.heroSub")}
           </p>
 
@@ -98,11 +98,11 @@ export default async function HomePage() {
             <input
               name="q"
               placeholder={t("home.searchPlaceholder")}
-              className="w-full rounded-xl px-4 py-3 text-slate-900 shadow-lg outline-none focus:ring-2 focus:ring-teal-300"
+              className="w-full rounded-xl px-4 py-3 text-navy shadow-lg outline-none focus:ring-2 ring-teal/50"
             />
             <button
               type="submit"
-              className="rounded-xl bg-slate-900 px-6 py-3 font-semibold shadow-lg transition hover:bg-slate-800"
+              className="rounded-xl bg-teal-dark px-6 py-3 font-semibold shadow-lg transition hover:bg-teal-dark"
             >
               {t("home.search")}
             </button>
@@ -118,7 +118,7 @@ export default async function HomePage() {
             ].map((s) => (
               <div key={s.label}>
                 <p className="text-3xl font-bold">{s.value}</p>
-                <p className="text-sm text-teal-100">{s.label}</p>
+                <p className="text-sm text-white">{s.label}</p>
               </div>
             ))}
           </div>
@@ -132,7 +132,7 @@ export default async function HomePage() {
             <Link
               key={specialty.id}
               href={`/doctors?specialty=${specialty.id}`}
-              className="flex shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-teal-300 hover:text-teal-700"
+              className="flex shrink-0 items-center gap-2 rounded-full border border-gray-bg bg-white px-4 py-2 text-sm font-medium text-navy transition hover:border-teal hover:text-teal"
             >
               <span className="text-lg">{specialty.icon ?? "🩺"}</span>
               {tr("Specialty", specialty.id, "name", specialty.name)}
@@ -143,27 +143,27 @@ export default async function HomePage() {
 
       {/* Browse by country */}
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="text-2xl font-bold text-slate-900">{t("home.browseTitle")}</h2>
-        <p className="mt-1 text-slate-500">{t("home.browseSub")}</p>
+        <h2 className="text-2xl font-bold text-navy">{t("home.browseTitle")}</h2>
+        <p className="mt-1 text-navy/55">{t("home.browseSub")}</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {countries.map((country) => (
             <Link
               key={country.id}
               href={`/c/${country.code.toLowerCase()}`}
-              className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-md"
+              className="flex items-center gap-4 rounded-2xl border border-gray-bg bg-white p-5 transition hover:border-teal hover:shadow-md"
             >
               <span className="text-4xl">{flagEmoji(country.code)}</span>
               <div>
-                <p className="font-bold text-slate-900">
+                <p className="font-bold text-navy">
                   {tr("Country", country.id, "name", country.name)}
                 </p>
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-navy/55">
                   {t("cty.citiesIn", { n: country._count.cities }).split("—")[0]!.trim()}{" "}
                   · {facilitiesByCountry.get(country.id) ?? 0}{" "}
                   {t("stat.facilities").toLowerCase()}
                 </p>
               </div>
-              <span className="ms-auto text-slate-300">→</span>
+              <span className="ms-auto text-navy/35">→</span>
             </Link>
           ))}
         </div>
@@ -172,7 +172,7 @@ export default async function HomePage() {
       {/* How it works */}
       <section className="bg-white py-14">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-center text-2xl font-bold text-slate-900">
+          <h2 className="text-center text-2xl font-bold text-navy">
             {t("home.howTitle")}
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -195,11 +195,11 @@ export default async function HomePage() {
             ].map((step) => (
               <div
                 key={step.title}
-                className="rounded-2xl border border-slate-100 bg-slate-50 p-6 text-center"
+                className="rounded-2xl border border-gray-bg bg-gray-bg p-6 text-center"
               >
                 <p className="text-4xl">{step.icon}</p>
-                <p className="mt-3 font-bold text-slate-900">{step.title}</p>
-                <p className="mt-1 text-sm text-slate-500">{step.text}</p>
+                <p className="mt-3 font-bold text-navy">{step.title}</p>
+                <p className="mt-1 text-sm text-navy/55">{step.text}</p>
               </div>
             ))}
           </div>
@@ -209,10 +209,10 @@ export default async function HomePage() {
       {/* Featured facilities */}
       {featuredFacilities.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-6">
-          <h2 className="text-2xl font-bold text-slate-900">
+          <h2 className="text-2xl font-bold text-navy">
             {t("home.facilitiesTitle") ?? "Featured facilities"}
           </h2>
-          <p className="mt-1 text-slate-500">
+          <p className="mt-1 text-navy/55">
             {t("home.facilitiesSub") ?? "Verified places patients trust"}
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -255,14 +255,14 @@ export default async function HomePage() {
         <section className="mx-auto max-w-6xl px-4 py-14">
           <div className="flex items-end justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900">
+              <h2 className="text-2xl font-bold text-navy">
                 {t("home.featuredTitle")}
               </h2>
-              <p className="mt-1 text-slate-500">{t("home.featuredSub")}</p>
+              <p className="mt-1 text-navy/55">{t("home.featuredSub")}</p>
             </div>
             <Link
               href="/doctors"
-              className="text-sm font-semibold text-teal-700 hover:underline"
+              className="text-sm font-semibold text-teal hover:underline"
             >
               {t("home.viewAll")}
             </Link>
@@ -293,7 +293,7 @@ export default async function HomePage() {
       {/* Testimonials */}
       <section className="bg-white py-14">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-center text-2xl font-bold text-slate-900">
+          <h2 className="text-center text-2xl font-bold text-navy">
             {t("home.testimonialsTitle") ?? "What patients say"}
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -316,12 +316,12 @@ export default async function HomePage() {
             ].map((item) => (
               <div
                 key={item.name}
-                className="rounded-2xl border border-slate-100 bg-slate-50 p-6"
+                className="rounded-2xl border border-gray-bg bg-gray-bg p-6"
               >
-                <p className="text-amber-400">★★★★★</p>
-                <p className="mt-2 text-sm text-slate-600">“{item.text}”</p>
-                <p className="mt-3 text-sm font-bold text-slate-900">{item.name}</p>
-                <p className="text-xs text-slate-400">{item.city}</p>
+                <p className="text-navy/35">★★★★★</p>
+                <p className="mt-2 text-sm text-navy/75">“{item.text}”</p>
+                <p className="mt-3 text-sm font-bold text-navy">{item.name}</p>
+                <p className="text-xs text-navy/35">{item.city}</p>
               </div>
             ))}
           </div>
@@ -333,12 +333,12 @@ export default async function HomePage() {
         <section className="mx-auto max-w-6xl px-4 py-14">
           <div className="flex items-end justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900">{t("blog.title")}</h2>
-              <p className="mt-1 text-slate-500">{t("blog.subtitle")}</p>
+              <h2 className="text-2xl font-bold text-navy">{t("blog.title")}</h2>
+              <p className="mt-1 text-navy/55">{t("blog.subtitle")}</p>
             </div>
             <Link
               href="/blog"
-              className="text-sm font-semibold text-teal-700 hover:underline"
+              className="text-sm font-semibold text-teal hover:underline"
             >
               {t("home.viewAll")}
             </Link>
@@ -348,16 +348,16 @@ export default async function HomePage() {
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-md"
+                className="rounded-2xl border border-gray-bg bg-white p-5 transition hover:border-teal hover:shadow-md"
               >
-                <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-700">
+                <span className="rounded-full bg-aqua px-2.5 py-0.5 text-xs font-medium text-teal">
                   {post.category}
                 </span>
-                <h3 className="mt-2 font-bold text-slate-900">{post.title}</h3>
-                <p className="mt-1 line-clamp-2 text-sm text-slate-500">
+                <h3 className="mt-2 font-bold text-navy">{post.title}</h3>
+                <p className="mt-1 line-clamp-2 text-sm text-navy/55">
                   {post.excerpt}
                 </p>
-                <span className="mt-3 block text-sm font-semibold text-teal-700">
+                <span className="mt-3 block text-sm font-semibold text-teal">
                   {t("blog.readMore")}
                 </span>
               </Link>
@@ -368,13 +368,13 @@ export default async function HomePage() {
 
       {/* CTA — get listed */}
       <section className="mx-auto max-w-6xl px-4 pb-16">
-        <div className="rounded-3xl bg-slate-900 p-10 text-center text-white">
+        <div className="rounded-3xl bg-teal-dark p-10 text-center text-white">
           <p className="text-3xl">🤝</p>
           <h2 className="mt-2 text-2xl font-bold">{t("about.ctaTitle")}</h2>
-          <p className="mx-auto mt-2 max-w-xl text-slate-300">{t("about.ctaText")}</p>
+          <p className="mx-auto mt-2 max-w-xl text-navy/35">{t("about.ctaText")}</p>
           <Link
             href="/contact"
-            className="mt-6 inline-block rounded-xl bg-teal-500 px-6 py-3 font-semibold text-white transition hover:bg-teal-600"
+            className="mt-6 inline-block rounded-xl bg-aqua0 px-6 py-3 font-semibold text-white transition hover:bg-teal"
           >
             {t("about.ctaButton")}
           </Link>
@@ -383,3 +383,4 @@ export default async function HomePage() {
     </main>
   );
 }
+

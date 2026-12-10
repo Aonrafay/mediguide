@@ -50,14 +50,14 @@ export default function ReviewForm({
   const shown = hover || rating;
 
   return (
-    <form action={formAction} className="rounded-2xl border border-slate-200 bg-white p-5">
+    <form action={formAction} className="rounded-2xl border border-gray-bg bg-white p-5">
       <input type="hidden" name="doctorId" value={doctorId} />
       <input type="hidden" name="rating" value={rating} />
 
-      <p className="font-semibold text-slate-900">
+      <p className="font-semibold text-navy">
         {existingRating ? labels.updateTitle : labels.title}
       </p>
-      <p className="mt-1 text-xs text-slate-400">{labels.note}</p>
+      <p className="mt-1 text-xs text-navy/35">{labels.note}</p>
 
       {/* Star picker */}
       <div className="mt-3 flex items-center gap-2">
@@ -69,7 +69,7 @@ export default function ReviewForm({
               onClick={() => setRating(star)}
               onMouseEnter={() => setHover(star)}
               className={`px-1 text-2xl transition ${
-                star <= shown ? "text-amber-400" : "text-slate-300"
+                star <= shown ? "text-navy/35" : "text-navy/35"
               }`}
               aria-label={`${star} star${star > 1 ? "s" : ""}`}
             >
@@ -78,7 +78,7 @@ export default function ReviewForm({
           ))}
         </div>
         {shown > 0 && (
-          <span className="text-sm font-medium text-slate-600">
+          <span className="text-sm font-medium text-navy/75">
             {labels.scale[shown]}
           </span>
         )}
@@ -89,7 +89,7 @@ export default function ReviewForm({
         rows={3}
         defaultValue={existingComment ?? ""}
         placeholder={labels.placeholder}
-        className="mt-3 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200"
+        className="mt-3 w-full rounded-lg border border-gray-bg px-3 py-2 text-sm outline-none focus:border-teal focus:ring-2 ring-teal/50"
       />
 
       {state.error && (
@@ -101,7 +101,7 @@ export default function ReviewForm({
       <button
         type="submit"
         disabled={rating === 0 || isPending}
-        className="mt-3 rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50"
+        className="mt-3 rounded-lg bg-teal px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-dark disabled:opacity-50"
       >
         {isPending
           ? labels.saving

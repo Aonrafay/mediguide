@@ -179,14 +179,14 @@ export default function BookingWidget({
               onClick={() => setMode(m.value)}
               className={`rounded-xl border px-4 py-3 text-left text-sm transition ${
                 disabled
-                  ? "cursor-not-allowed border-slate-200 bg-slate-50 text-slate-400"
+                  ? "cursor-not-allowed border-gray-bg bg-gray-bg text-navy/35"
                   : active
-                    ? "border-teal-600 bg-teal-50 font-semibold text-teal-800"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-teal-300"
+                    ? "border-teal bg-aqua font-semibold text-teal-dark"
+                    : "border-gray-bg bg-white text-navy/75 hover:border-teal"
               }`}
             >
               <span>{labels[m.key]}</span>
-              <span className="block text-xs text-slate-500">
+              <span className="block text-xs text-navy/55">
                 {m.value === "IN_PERSON"
                   ? formatFee(inPersonFee)
                   : disabled
@@ -200,10 +200,10 @@ export default function BookingWidget({
 
       {/* Date chips */}
       <div>
-        <p className="text-sm font-medium text-slate-700">{labels.pickDate}</p>
+        <p className="text-sm font-medium text-navy">{labels.pickDate}</p>
         <div className="mt-2 flex gap-2 overflow-x-auto pb-2">
           {dates.length === 0 && (
-            <div className="h-16 w-full animate-pulse rounded-lg bg-slate-100" />
+            <div className="h-16 w-full animate-pulse rounded-lg bg-gray-bg" />
           )}
           {dates.map((d) => {
             const weekday = new Date(`${d}T00:00:00Z`).getUTCDay();
@@ -218,10 +218,10 @@ export default function BookingWidget({
                 title={supported ? undefined : "No timings on this day"}
                 className={`flex h-16 w-14 shrink-0 flex-col items-center justify-center rounded-xl border text-center transition ${
                   !supported
-                    ? "cursor-not-allowed border-slate-100 bg-slate-50 text-slate-300"
+                    ? "cursor-not-allowed border-gray-bg bg-gray-bg text-navy/35"
                     : active
-                      ? "border-teal-600 bg-teal-600 text-white"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-teal-300"
+                      ? "border-teal bg-teal text-white"
+                      : "border-gray-bg bg-white text-navy/75 hover:border-teal"
                 }`}
               >
                 <span className="text-[10px] uppercase">{dayLabel(d)}</span>
@@ -237,15 +237,15 @@ export default function BookingWidget({
 
       {/* Slots */}
       <div>
-        <p className="text-sm font-medium text-slate-700">{labels.times}</p>
+        <p className="text-sm font-medium text-navy">{labels.times}</p>
         {!date ? (
-          <p className="mt-2 text-sm text-slate-400">{labels.pickFirst}</p>
+          <p className="mt-2 text-sm text-navy/35">{labels.pickFirst}</p>
         ) : !dateSupported ? (
-          <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-700">
+          <p className="mt-2 rounded-lg bg-aqua px-3 py-2 text-sm text-navy">
             {mode === "VIDEO" ? labels.noTimingsVideo : labels.noTimingsInPerson}
           </p>
         ) : slotsLoading ? (
-          <div className="mt-2 h-10 w-full animate-pulse rounded-lg bg-slate-100" />
+          <div className="mt-2 h-10 w-full animate-pulse rounded-lg bg-gray-bg" />
         ) : slots && slots.length > 0 ? (
           <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5">
             {slots.map((s) => (
@@ -255,8 +255,8 @@ export default function BookingWidget({
                 onClick={() => setSlot(s)}
                 className={`rounded-lg border px-2 py-2 text-sm font-medium transition ${
                   slot === s
-                    ? "border-teal-600 bg-teal-600 text-white"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-teal-400"
+                    ? "border-teal bg-teal text-white"
+                    : "border-gray-bg bg-white text-navy hover:border-teal"
                 }`}
               >
                 {s}
@@ -264,7 +264,7 @@ export default function BookingWidget({
             ))}
           </div>
         ) : (
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-navy/35">
             {loadError ?? labels.allBooked}
           </p>
         )}
@@ -275,7 +275,7 @@ export default function BookingWidget({
         name="notes"
         rows={2}
         placeholder={labels.notes}
-        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200"
+        className="w-full rounded-lg border border-gray-bg px-3 py-2 text-sm outline-none focus:border-teal focus:ring-2 ring-teal/50"
       />
 
       {/* Errors from server action or API */}
@@ -293,7 +293,7 @@ export default function BookingWidget({
       ) : (
         <a
           href={`/login?next=/book/${doctorId}`}
-          className="block w-full rounded-xl bg-teal-600 px-4 py-3 text-center font-semibold text-white transition hover:bg-teal-700"
+          className="block w-full rounded-xl bg-teal px-4 py-3 text-center font-semibold text-white transition hover:bg-teal-dark"
         >
           {labels.signIn}
         </a>
@@ -308,7 +308,7 @@ function SubmitBooking({ label, pendingLabel }: { label: string; pendingLabel: s
     <button
       type="submit"
       disabled={pending}
-      className="w-full rounded-xl bg-teal-600 px-4 py-3 font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50"
+      className="w-full rounded-xl bg-teal px-4 py-3 font-semibold text-white transition hover:bg-teal-dark disabled:opacity-50"
     >
       {pending ? pendingLabel : label}
     </button>

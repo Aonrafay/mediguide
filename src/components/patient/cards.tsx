@@ -8,9 +8,9 @@ import { formatFee } from "@/lib/utils";
 export function Stars({ rating, size = "text-sm" }: { rating: number; size?: string }) {
   const rounded = Math.round(rating);
   return (
-    <span className={`${size} tracking-wide text-amber-400`} title={`${rating.toFixed(1)} / 5`}>
+    <span className={`${size} tracking-wide text-teal`} title={`${rating.toFixed(1)} / 5`}>
       {"★".repeat(rounded)}
-      <span className="text-slate-300">{"★".repeat(5 - rounded)}</span>
+      <span className="text-navy/35">{"★".repeat(5 - rounded)}</span>
     </span>
   );
 }
@@ -69,42 +69,42 @@ export function DoctorCard({
   return (
     <Link
       href={`/doctor/${doctor.id}`}
-      className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-md"
+      className="flex gap-4 rounded-2xl border border-gray-bg bg-white p-5 transition hover:border-teal hover:shadow-md"
     >
       <Avatar name={doctor.name} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-bold text-slate-900">{doctor.name}</h3>
+          <h3 className="font-bold text-navy">{doctor.name}</h3>
           {doctor.offersVideo && (
-            <span className="rounded-full bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-700">
+            <span className="rounded-full bg-aqua px-2 py-0.5 text-xs font-medium text-teal">
               {video}
             </span>
           )}
         </div>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-navy/75">
           {doctor.specialty.icon} {doctor.specialty.name} · {doctor.qualification}
         </p>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-navy/35">
           {doctor.facility.name} · {doctor.facility.city.name},{" "}
           {doctor.facility.city.country.name}
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          <span className="font-semibold text-slate-800">
+          <span className="font-semibold text-navy">
             {formatFee(doctor.inPersonFee)}
           </span>
           {doctor.videoFee != null && (
-            <span className="text-slate-500">🎥 {formatFee(doctor.videoFee)}</span>
+            <span className="text-navy/55">🎥 {formatFee(doctor.videoFee)}</span>
           )}
-          <span className="text-slate-500">{yrs(doctor.experienceYears)}</span>
+          <span className="text-navy/55">{yrs(doctor.experienceYears)}</span>
           {doctor.reviewCount > 0 ? (
             <span className="flex items-center gap-1">
               <Stars rating={doctor.rating} />
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-navy/35">
                 {reviewsCount(doctor.reviewCount)}
               </span>
             </span>
           ) : (
-            <span className="text-xs text-slate-400">{newLabel}</span>
+            <span className="text-xs text-navy/35">{newLabel}</span>
           )}
         </div>
       </div>
@@ -142,20 +142,20 @@ export function FacilityCard({
   return (
     <Link
       href={`/facility/${facility.id}`}
-      className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-md"
+      className="rounded-2xl border border-gray-bg bg-white p-5 transition hover:border-teal hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-2">
         <span className="text-3xl">{facility.type.icon ?? "🏢"}</span>
         {facility.isVerified && (
-          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+          <span className="rounded-full bg-aqua px-2 py-0.5 text-xs font-medium text-teal">
             {verified}
           </span>
         )}
       </div>
-      <h3 className="mt-3 font-bold text-slate-900">{facility.name}</h3>
-      <p className="text-sm text-slate-500">{facility.type.name}</p>
-      <p className="mt-1 line-clamp-2 text-xs text-slate-400">{facility.address}</p>
-      <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
+      <h3 className="mt-3 font-bold text-navy">{facility.name}</h3>
+      <p className="text-sm text-navy/55">{facility.type.name}</p>
+      <p className="mt-1 line-clamp-2 text-xs text-navy/35">{facility.address}</p>
+      <div className="mt-3 flex items-center justify-between text-xs text-navy/55">
         <span>
           📍 {facility.city.name}, {facility.city.country.name}
         </span>

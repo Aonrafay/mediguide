@@ -34,9 +34,9 @@ export default async function AdminSettingsPage() {
       />
 
       {/* Account security */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="font-bold text-slate-900">Change admin password</h2>
-        <p className="mt-1 text-sm text-slate-500">
+      <section className="rounded-2xl border border-gray-bg bg-white p-6">
+        <h2 className="font-bold text-navy">Change admin password</h2>
+        <p className="mt-1 text-sm text-navy/55">
           Signed in as {session?.email}. Use at least 8 characters.
         </p>
         <div className="mt-4">
@@ -46,8 +46,8 @@ export default async function AdminSettingsPage() {
 
       {/* Platform overview — super admin only */}
       {isSuper && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="font-bold text-slate-900">Platform overview</h2>
+        <section className="rounded-2xl border border-gray-bg bg-white p-6">
+          <h2 className="font-bold text-navy">Platform overview</h2>
           <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 text-center">
             {[
               { label: "Countries", value: counts[0] },
@@ -57,9 +57,9 @@ export default async function AdminSettingsPage() {
               { label: "Users", value: counts[4] },
               { label: "Languages", value: languageCount },
             ].map((item) => (
-              <div key={item.label} className="rounded-xl bg-slate-50 p-4">
-                <p className="text-2xl font-bold text-slate-900">{item.value}</p>
-                <p className="text-xs text-slate-500">{item.label}</p>
+              <div key={item.label} className="rounded-xl bg-gray-bg p-4">
+                <p className="text-2xl font-bold text-navy">{item.value}</p>
+                <p className="text-xs text-navy/55">{item.label}</p>
               </div>
             ))}
           </div>
@@ -67,15 +67,15 @@ export default async function AdminSettingsPage() {
       )}
 
       {/* About */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="font-bold text-slate-900">About MediGuide</h2>
-        <p className="mt-2 text-sm text-slate-600">
+      <section className="rounded-2xl border border-gray-bg bg-white p-6">
+        <h2 className="font-bold text-navy">About MediGuide</h2>
+        <p className="mt-2 text-sm text-navy/75">
           MediGuide — Final Year Project. A global healthcare directory with
           hierarchical location browsing (Country → City → Facility Type →
           Facility → Doctor), dual-mode appointment booking (in-person + video via
           Jitsi), moderated reviews, and multi-language support with RTL.
         </p>
-        <ul className="mt-3 space-y-1 text-sm text-slate-500">
+        <ul className="mt-3 space-y-1 text-sm text-navy/55">
           <li>⚙️ Stack: Next.js 16 · Prisma 7 · SQLite (dev) · Tailwind CSS 4</li>
           <li>🔐 Auth: JWT session cookies (jose) + bcrypt password hashing</li>
           <li>🎥 Video: Jitsi Meet links generated per confirmed video appointment</li>
@@ -84,3 +84,4 @@ export default async function AdminSettingsPage() {
     </div>
   );
 }
+

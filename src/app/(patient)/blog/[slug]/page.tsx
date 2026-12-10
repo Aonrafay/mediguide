@@ -45,21 +45,21 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <nav className="text-sm text-slate-500">
-        <Link href="/blog" className="hover:text-teal-700">
+      <nav className="text-sm text-navy/55">
+        <Link href="/blog" className="hover:text-teal">
           {t("blog.backToBlog")}
         </Link>
       </nav>
 
       <article className="mt-4">
         <header>
-          <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">
+          <span className="rounded-full bg-aqua px-3 py-1 text-xs font-semibold text-teal">
             {post.category}
           </span>
-          <h1 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-bold text-navy sm:text-4xl">
             {post.title}
           </h1>
-          <p className="mt-3 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-navy/55">
             {t("blog.by")} <b>{post.authorName}</b>
             {post.publishedAt &&
               ` · ${new Date(post.publishedAt).toLocaleDateString("en-US", {
@@ -84,7 +84,7 @@ export default async function BlogPostPage({ params }: Props) {
         )}
 
         {/* Body: blank line = paragraph */}
-        <div className="mt-8 space-y-5 text-base leading-relaxed text-slate-700">
+        <div className="mt-8 space-y-5 text-base leading-relaxed text-navy">
           {post.content.split(/\n\s*\n/).map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
@@ -95,7 +95,7 @@ export default async function BlogPostPage({ params }: Props) {
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600"
+                className="rounded-full bg-gray-bg px-3 py-1 text-xs font-medium text-navy/75"
               >
                 #{tag}
               </span>
@@ -107,16 +107,16 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Related */}
       {related.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-xl font-bold text-slate-900">{t("blog.related")}</h2>
+          <h2 className="text-xl font-bold text-navy">{t("blog.related")}</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
             {related.map((r) => (
               <Link
                 key={r.id}
                 href={`/blog/${r.slug}`}
-                className="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-teal-300 hover:shadow-sm"
+                className="rounded-2xl border border-gray-bg bg-white p-4 transition hover:border-teal hover:shadow-sm"
               >
-                <p className="font-semibold text-slate-900">{r.title}</p>
-                <p className="mt-1 line-clamp-2 text-xs text-slate-500">{r.excerpt}</p>
+                <p className="font-semibold text-navy">{r.title}</p>
+                <p className="mt-1 line-clamp-2 text-xs text-navy/55">{r.excerpt}</p>
               </Link>
             ))}
           </div>
@@ -124,14 +124,14 @@ export default async function BlogPostPage({ params }: Props) {
       )}
 
       {/* CTA */}
-      <div className="mt-12 rounded-2xl bg-teal-50 p-6 text-center">
-        <p className="font-semibold text-slate-900">💬 Need a doctor?</p>
-        <p className="mt-1 text-sm text-slate-600">
+      <div className="mt-12 rounded-2xl bg-aqua p-6 text-center">
+        <p className="font-semibold text-navy">💬 Need a doctor?</p>
+        <p className="mt-1 text-sm text-navy/75">
           Find verified hospitals and clinics in your city — book in-person or by video.
         </p>
         <Link
           href="/doctors"
-          className="mt-4 inline-block rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700"
+          className="mt-4 inline-block rounded-lg bg-teal px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-dark"
         >
           {t("nav.findDoctors")}
         </Link>

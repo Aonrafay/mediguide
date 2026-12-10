@@ -54,25 +54,25 @@ export default async function BookPage({ params, searchParams }: Props) {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
-      <nav className="text-sm text-slate-500">
-        <Link href={`/doctor/${doctor.id}`} className="hover:text-teal-700">
+      <nav className="text-sm text-navy/55">
+        <Link href={`/doctor/${doctor.id}`} className="hover:text-teal">
           ← {doctor.name}
         </Link>
       </nav>
 
       {/* Doctor summary */}
-      <div className="mt-4 flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5">
+      <div className="mt-4 flex items-center gap-4 rounded-2xl border border-gray-bg bg-white p-5">
         <Avatar name={doctor.name} />
         <div>
-          <h1 className="text-xl font-bold text-slate-900">
+          <h1 className="text-xl font-bold text-navy">
             {t("book.pageTitle", { name: doctor.name })}
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-navy/55">
             {doctor.specialty.icon}{" "}
             {tr("Specialty", doctor.specialtyId, "name", doctor.specialty.name)} ·{" "}
             {doctor.qualification}
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-navy/35">
             {tr("Facility", doctor.facilityId, "name", doctor.facility.name)},{" "}
             {tr("City", doctor.facility.cityId, "name", doctor.facility.city.name)},{" "}
             {tr(
@@ -86,7 +86,7 @@ export default async function BookPage({ params, searchParams }: Props) {
       </div>
 
       {/* Booking widget */}
-      <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+      <div className="mt-6 rounded-2xl border border-gray-bg bg-white p-6">
         <BookingWidget
           doctorId={doctor.id}
           offersVideo={doctor.offersVideo}

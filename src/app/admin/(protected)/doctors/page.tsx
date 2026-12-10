@@ -224,7 +224,7 @@ export default async function DoctorsPage({
         {facilityFilter && (
           <Link
             href="/admin/doctors"
-            className="rounded-full bg-teal-600 px-3 py-1.5 font-medium text-white"
+            className="rounded-full bg-teal px-3 py-1.5 font-medium text-white"
           >
             Filtered by facility ✕
           </Link>
@@ -232,12 +232,12 @@ export default async function DoctorsPage({
         {specialtyFilter && (
           <Link
             href="/admin/doctors"
-            className="rounded-full bg-teal-600 px-3 py-1.5 font-medium text-white"
+            className="rounded-full bg-teal px-3 py-1.5 font-medium text-white"
           >
             Filtered by specialty ✕
           </Link>
         )}
-        <span className="text-slate-500">{doctors.length} doctor(s)</span>
+        <span className="text-navy/55">{doctors.length} doctor(s)</span>
       </div>
 
       <Table
@@ -251,10 +251,10 @@ export default async function DoctorsPage({
             languages = [];
           }
           return (
-            <tr key={doctor.id} className="text-slate-700">
+            <tr key={doctor.id} className="text-navy">
               <td className="px-4 py-3">
-                <p className="font-medium text-slate-900">{doctor.name}</p>
-                <p className="text-xs text-slate-400">
+                <p className="font-medium text-navy">{doctor.name}</p>
+                <p className="text-xs text-navy/35">
                   {doctor.qualification} · {doctor.experienceYears}y
                   {languages.length > 0 && ` · ${languages.join(", ")}`}
                 </p>
@@ -264,11 +264,11 @@ export default async function DoctorsPage({
               </td>
               <td className="px-4 py-3">
                 {doctor.facility.name}
-                <span className="text-xs text-slate-400"> · {doctor.facility.city.name}</span>
+                <span className="text-xs text-navy/35"> · {doctor.facility.city.name}</span>
               </td>
               <td className="px-4 py-3">
                 <p>{formatFee(doctor.inPersonFee)}</p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-navy/35">
                   {doctor.videoFee != null
                     ? `🎥 ${formatFee(doctor.videoFee)}`
                     : "No video"}
@@ -277,7 +277,7 @@ export default async function DoctorsPage({
               <td className="px-4 py-3">
                 <Link
                   href={`/admin/doctors/${doctor.id}/availability`}
-                  className="text-teal-700 hover:underline"
+                  className="text-teal hover:underline"
                 >
                   {doctor._count.availability} window(s)
                 </Link>
@@ -306,3 +306,4 @@ export default async function DoctorsPage({
     </div>
   );
 }
+

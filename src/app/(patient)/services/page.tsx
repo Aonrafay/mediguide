@@ -52,13 +52,13 @@ export default async function ServicesPage() {
   return (
     <main>
       {/* Hero */}
-      <section className="bg-gradient-to-b from-slate-900 to-slate-800 text-white">
+      <section className="bg-gradient-to-b from-teal-dark to-teal text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center">
           <p className="text-5xl">🖥️</p>
           <h1 className="mt-4 text-4xl font-bold sm:text-5xl">
             {t("svc.heroTitle")}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-navy/35">
             {t("svc.heroSub")}
           </p>
 
@@ -83,7 +83,7 @@ export default async function ServicesPage() {
 
       {/* How it works */}
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="text-center text-2xl font-bold text-slate-900">
+        <h2 className="text-center text-2xl font-bold text-navy">
           {t("svc.worksTitle")}
         </h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -94,11 +94,11 @@ export default async function ServicesPage() {
           ].map((step) => (
             <div
               key={step.title}
-              className="rounded-2xl border border-slate-100 bg-white p-6 text-center"
+              className="rounded-2xl border border-gray-bg bg-white p-6 text-center"
             >
               <p className="text-4xl">{step.icon}</p>
-              <p className="mt-3 font-bold text-slate-900">{step.title}</p>
-              <p className="mt-1 text-sm text-slate-500">{step.text}</p>
+              <p className="mt-3 font-bold text-navy">{step.title}</p>
+              <p className="mt-1 text-sm text-navy/55">{step.text}</p>
             </div>
           ))}
         </div>
@@ -107,10 +107,10 @@ export default async function ServicesPage() {
       {/* Plans — filtered by provider type */}
       <section id="plans" className="bg-white py-14">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-center text-2xl font-bold text-slate-900">
+          <h2 className="text-center text-2xl font-bold text-navy">
             {t("svc.plansTitle")}
           </h2>
-          <p className="mx-auto mt-2 max-w-xl text-center text-sm text-slate-500">
+          <p className="mx-auto mt-2 max-w-xl text-center text-sm text-navy/55">
             {t("svc.plansSub")}
           </p>
         </div>
@@ -132,11 +132,11 @@ export default async function ServicesPage() {
 
       {/* Request form */}
       <section id="request" className="mx-auto max-w-3xl px-4 py-14">
-        <div className="rounded-3xl border border-slate-200 bg-white p-8">
-          <h2 className="text-2xl font-bold text-slate-900">
+        <div className="rounded-3xl border border-gray-bg bg-white p-8">
+          <h2 className="text-2xl font-bold text-navy">
             {t("svc.requestTitle")}
           </h2>
-          <p className="mt-1 text-sm text-slate-500">{t("svc.requestSub")}</p>
+          <p className="mt-1 text-sm text-navy/55">{t("svc.requestSub")}</p>
           <div className="mt-6">
             <ServiceRequestForm
               labels={formLabels}
@@ -153,3 +153,4 @@ export default async function ServicesPage() {
     </main>
   );
 }
+

@@ -65,27 +65,27 @@ export default async function AccountPage({
     <main className="mx-auto max-w-4xl px-4 py-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">{t("acct.title")}</h1>
-          <p className="mt-1 text-slate-500">
+          <h1 className="text-3xl font-bold text-navy">{t("acct.title")}</h1>
+          <p className="mt-1 text-navy/55">
             {t("acct.welcome", { name: session.name })}
           </p>
         </div>
         <div className="flex items-center gap-3">
           <Link
             href="/account/transfer"
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+            className="rounded-lg border border-gray-bg px-4 py-2 text-sm font-medium text-navy/75 transition hover:bg-gray-bg"
           >
             {t("acct.transferLink")}
           </Link>
           <Link
             href="/account/history"
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+            className="rounded-lg border border-gray-bg px-4 py-2 text-sm font-medium text-navy/75 transition hover:bg-gray-bg"
           >
             {t("acct.histLink")}
           </Link>
           <Link
             href="/account/notifications"
-            className="relative rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+            className="relative rounded-lg border border-gray-bg px-4 py-2 text-sm font-medium text-navy/75 transition hover:bg-gray-bg"
           >
             {t("acct.notifications")}
             {unreadNotifications > 0 && (
@@ -96,7 +96,7 @@ export default async function AccountPage({
           </Link>
           <Link
             href="/doctors"
-            className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-700"
+            className="rounded-lg bg-teal px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-dark"
           >
             {t("acct.bookNew")}
           </Link>
@@ -104,14 +104,14 @@ export default async function AccountPage({
       </header>
 
       {booked && (
-        <p className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <p className="mt-6 rounded-xl border border-aqua bg-aqua px-4 py-3 text-sm text-teal-dark">
           {t("acct.booked")}
         </p>
       )}
 
       {/* Upcoming */}
       <section className="mt-8">
-        <h2 className="text-xl font-bold text-slate-900">
+        <h2 className="text-xl font-bold text-navy">
           {t("acct.upcoming", { n: upcoming.length })}
         </h2>
         <div className="mt-4 space-y-4">
@@ -119,9 +119,9 @@ export default async function AccountPage({
             <AppointmentRow key={appt.id} appt={appt} highlight t={t} tr={tr} />
           ))}
           {upcoming.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-400">
+            <p className="rounded-2xl border border-dashed border-gray-bg p-8 text-center text-navy/35">
               {t("acct.none")}{" "}
-              <Link href="/doctors" className="text-teal-700 hover:underline">
+              <Link href="/doctors" className="text-teal hover:underline">
                 {t("acct.findDoctor")}
               </Link>
             </p>
@@ -132,7 +132,7 @@ export default async function AccountPage({
       {/* Favourites */}
       {favourites.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-xl font-bold text-slate-900">
+          <h2 className="text-xl font-bold text-navy">
             {t("acct.favTitle", { n: favourites.length })}
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -140,14 +140,14 @@ export default async function AccountPage({
               <Link
                 key={fav.doctor.id}
                 href={`/doctor/${fav.doctor.id}`}
-                className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-teal-300 hover:shadow-sm"
+                className="flex items-center gap-3 rounded-2xl border border-gray-bg bg-white p-4 transition hover:border-teal hover:shadow-sm"
               >
                 <Avatar name={fav.doctor.name} size="h-11 w-11 text-sm" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold text-slate-900">
+                  <p className="truncate font-semibold text-navy">
                     {fav.doctor.name}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-navy/55">
                     {fav.doctor.specialty.icon}{" "}
                     {tr("Specialty", fav.doctor.specialtyId, "name", fav.doctor.specialty.name)}{" "}
                     ·{" "}
@@ -166,9 +166,9 @@ export default async function AccountPage({
       {/* History */}
       {past.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-xl font-bold text-slate-900">{t("acct.history")}</h2>
-          <p className="mt-1 text-sm text-slate-500">
-            <Link href="/account/history" className="font-medium text-teal-700 hover:underline">
+          <h2 className="text-xl font-bold text-navy">{t("acct.history")}</h2>
+          <p className="mt-1 text-sm text-navy/55">
+            <Link href="/account/history" className="font-medium text-teal hover:underline">
               {t("hist.viewAll")}
             </Link>
           </p>
@@ -182,3 +182,4 @@ export default async function AccountPage({
     </main>
   );
 }
+

@@ -126,21 +126,21 @@ export default async function AdminBlogPage({
         head={["Post", "Category", "Status", "Views", "Date", "Actions"]}
       >
         {posts.map((post) => (
-          <tr key={post.id} className="text-slate-700">
+          <tr key={post.id} className="text-navy">
             <td className="px-4 py-3">
-              <p className="font-medium text-slate-900">{post.title}</p>
-              <p className="text-xs text-slate-400">
+              <p className="font-medium text-navy">{post.title}</p>
+              <p className="text-xs text-navy/35">
                 by {post.authorName} · /blog/{post.slug}
               </p>
             </td>
             <td className="px-4 py-3">{post.category}</td>
             <td className="px-4 py-3">
               {post.isPublished ? (
-                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                <span className="rounded-full bg-aqua px-2.5 py-0.5 text-xs font-semibold text-teal-dark">
                   Published
                 </span>
               ) : (
-                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
+                <span className="rounded-full bg-aqua px-2.5 py-0.5 text-xs font-semibold text-navy">
                   Draft
                 </span>
               )}
@@ -170,7 +170,7 @@ export default async function AdminBlogPage({
         ))}
         {posts.length === 0 && (
           <tr>
-            <td colSpan={6} className="px-4 py-10 text-center text-slate-400">
+            <td colSpan={6} className="px-4 py-10 text-center text-navy/35">
               No posts yet — write your first health article!
             </td>
           </tr>
@@ -179,3 +179,4 @@ export default async function AdminBlogPage({
     </div>
   );
 }
+

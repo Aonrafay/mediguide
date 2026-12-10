@@ -20,13 +20,13 @@ export default async function RegisterPage({
     <main className="mx-auto flex max-w-md flex-col px-4 py-16">
       <div className="rounded-2xl bg-white p-8 shadow-sm">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-600 text-3xl">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal text-3xl">
             🏥
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-navy">
             {t("auth.regTitle")}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">{t("auth.regSub")}</p>
+          <p className="mt-1 text-sm text-navy/55">{t("auth.regSub")}</p>
         </div>
 
         <RegisterForm redirectTo={typeof next === "string" ? next : undefined} />
@@ -34,3 +34,4 @@ export default async function RegisterPage({
     </main>
   );
 }
+

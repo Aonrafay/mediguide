@@ -36,15 +36,15 @@ export default async function PatientFooter() {
   ];
 
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-white">
+    <footer className="mt-16 border-t border-gray-bg bg-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
         <div>
-          <p className="flex items-center gap-2 font-bold text-slate-900">
+          <p className="flex items-center gap-2 font-bold text-navy">
             <span className="text-2xl">🏥</span> MediGuide
           </p>
-          <p className="mt-2 text-sm text-slate-500">{t("footer.tagline")}</p>
-          <p className="mt-3 text-xs font-medium text-slate-400">
+          <p className="mt-2 text-sm text-navy/55">{t("footer.tagline")}</p>
+          <p className="mt-3 text-xs font-medium text-navy/35">
             {t("footer.followUs")}
           </p>
           <div className="mt-1 flex gap-2 text-lg">
@@ -58,11 +58,11 @@ export default async function PatientFooter() {
         {/* Link columns */}
         {columns.map((column) => (
           <div key={column.title}>
-            <p className="font-semibold text-slate-900">{column.title}</p>
-            <ul className="mt-3 space-y-2 text-sm text-slate-500">
+            <p className="font-semibold text-navy">{column.title}</p>
+            <ul className="mt-3 space-y-2 text-sm text-navy/55">
               {column.links.map((link) => (
                 <li key={link.href + link.label}>
-                  <Link href={link.href} className="hover:text-teal-700">
+                  <Link href={link.href} className="hover:text-teal">
                     {link.label}
                   </Link>
                 </li>
@@ -73,20 +73,20 @@ export default async function PatientFooter() {
 
         {/* Contact */}
         <div>
-          <p className="font-semibold text-slate-900">{t("footer.contactTitle")}</p>
-          <ul className="mt-3 space-y-2 text-sm text-slate-500">
+          <p className="font-semibold text-navy">{t("footer.contactTitle")}</p>
+          <ul className="mt-3 space-y-2 text-sm text-navy/55">
             <li>✉️ support@mediguide.com</li>
             <li>📞 +92 300 0000000</li>
             <li>📍 Lahore, Pakistan</li>
             <li>
-              <Link href="/contact" className="text-teal-700 hover:underline">
+              <Link href="/contact" className="text-teal hover:underline">
                 {t("nav.contact")} →
               </Link>
             </li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-slate-100 py-4 text-center text-xs text-slate-400">
+      <div className="border-t border-gray-bg py-4 text-center text-xs text-navy/35">
         © 2026 MediGuide — Final Year Project
       </div>
     </footer>

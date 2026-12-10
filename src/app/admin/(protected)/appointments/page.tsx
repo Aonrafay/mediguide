@@ -68,8 +68,8 @@ export default async function AdminAppointmentsPage({
             href={f === "ALL" ? "/admin/appointments" : `/admin/appointments?status=${f}`}
             className={`rounded-full px-3 py-1.5 text-sm font-medium ${
               statusFilter === f
-                ? "bg-teal-600 text-white"
-                : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                ? "bg-teal text-white"
+                : "bg-white text-navy/75 ring-1 ring-gray-bg hover:bg-gray-bg"
             }`}
           >
             {f === "ALL" ? "All" : APPOINTMENT_STATUS_LABELS[f]}
@@ -81,20 +81,20 @@ export default async function AdminAppointmentsPage({
         head={["Patient", "Doctor", "When", "Mode", "Status", "Video", "Actions"]}
       >
         {appointments.map((appt) => (
-          <tr key={appt.id} className="text-slate-700">
+          <tr key={appt.id} className="text-navy">
             <td className="px-4 py-3">
-              <p className="font-medium text-slate-900">{appt.patient.name}</p>
-              <p className="text-xs text-slate-400">{appt.patient.email}</p>
+              <p className="font-medium text-navy">{appt.patient.name}</p>
+              <p className="text-xs text-navy/35">{appt.patient.email}</p>
             </td>
             <td className="px-4 py-3">
-              <p className="font-medium text-slate-900">{appt.doctor.name}</p>
-              <p className="text-xs text-slate-400">
+              <p className="font-medium text-navy">{appt.doctor.name}</p>
+              <p className="text-xs text-navy/35">
                 {appt.doctor.specialty.name} · {appt.facility.name}
               </p>
             </td>
             <td className="px-4 py-3">
               {formatDateUTC(appt.date)}
-              <span className="text-xs text-slate-400"> · {appt.timeSlot}</span>
+              <span className="text-xs text-navy/35"> · {appt.timeSlot}</span>
             </td>
             <td className="px-4 py-3">
               {appt.mode === "VIDEO" ? "🎥" : "🏥"}{" "}
@@ -103,7 +103,7 @@ export default async function AdminAppointmentsPage({
             <td className="px-4 py-3">
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                  statusColors[appt.status] ?? "bg-slate-100 text-slate-600"
+                  statusColors[appt.status] ?? "bg-gray-bg text-navy/75"
                 }`}
               >
                 {APPOINTMENT_STATUS_LABELS[appt.status as AppointmentStatus]}
@@ -115,12 +115,12 @@ export default async function AdminAppointmentsPage({
                   href={appt.meetingLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-medium text-sky-700 hover:underline"
+                  className="text-xs font-medium text-teal hover:underline"
                 >
                   Join link ↗
                 </a>
               ) : (
-                <span className="text-xs text-slate-400">—</span>
+                <span className="text-xs text-navy/35">—</span>
               )}
             </td>
             <td className="px-4 py-3">
@@ -129,7 +129,7 @@ export default async function AdminAppointmentsPage({
                   <StatusButton id={appt.id} action="approve" label="✔ Approve & Send" green />
                 )}
                 {appt.status === "APPROVED" && (
-                  <span className="rounded-lg bg-violet-50 px-2.5 py-1 font-medium text-violet-700 ring-1 ring-violet-200">
+                  <span className="rounded-lg bg-aqua px-2.5 py-1 font-medium text-teal-dark ring-1 ring-teal/50">
                     ⏳ Awaiting department
                   </span>
                 )}
@@ -151,7 +151,7 @@ export default async function AdminAppointmentsPage({
                   <StatusButton id={appt.id} action="cancel" label="Cancel" red />
                 )}
                 {(appt.status === "COMPLETED" || appt.status === "CANCELLED") && (
-                  <span className="text-slate-400">No actions</span>
+                  <span className="text-navy/35">No actions</span>
                 )}
               </div>
             </td>
@@ -159,7 +159,7 @@ export default async function AdminAppointmentsPage({
         ))}
         {appointments.length === 0 && (
           <tr>
-            <td colSpan={7} className="px-4 py-10 text-center text-slate-400">
+            <td colSpan={7} className="px-4 py-10 text-center text-navy/35">
               No appointments {statusFilter === "ALL" ? "yet" : "with this status"}.
             </td>
           </tr>
@@ -185,12 +185,12 @@ function StatusButton({
   blue?: boolean;
 }) {
   const color = green
-    ? "text-emerald-700 ring-emerald-200 hover:bg-emerald-50"
+    ? "text-teal-dark ring-teal/50 hover:bg-aqua"
     : red
       ? "text-rose-700 ring-rose-200 hover:bg-rose-50"
       : blue
-        ? "text-sky-700 ring-sky-200 hover:bg-sky-50"
-        : "text-slate-700 ring-slate-200 hover:bg-slate-50";
+        ? "text-teal ring-teal/50 hover:bg-aqua"
+        : "text-navy ring-gray-bg hover:bg-gray-bg";
   return (
     <form action={updateAppointmentStatus}>
       <input type="hidden" name="id" value={id} />
@@ -204,3 +204,4 @@ function StatusButton({
     </form>
   );
 }
+

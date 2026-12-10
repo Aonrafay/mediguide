@@ -56,8 +56,8 @@ export default async function FacilityTypesPage({
 
       <Table head={["Type", "Icon", "Facilities", "Active", "Actions"]}>
         {types.map((type) => (
-          <tr key={type.id} className="text-slate-700">
-            <td className="px-4 py-3 font-medium text-slate-900">{type.name}</td>
+          <tr key={type.id} className="text-navy">
+            <td className="px-4 py-3 font-medium text-navy">{type.name}</td>
             <td className="px-4 py-3">{type.icon ?? "—"}</td>
             <td className="px-4 py-3">{type._count.facilities}</td>
             <td className="px-4 py-3">{type.isActive ? "✅" : "⬜"}</td>
@@ -101,3 +101,4 @@ export default async function FacilityTypesPage({
     </div>
   );
 }
+

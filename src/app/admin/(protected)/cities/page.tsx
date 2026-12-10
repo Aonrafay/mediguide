@@ -47,7 +47,7 @@ export default async function CitiesPage({
         <EntityDialog title="Add City" action={saveCity} trigger="＋ Add City">
           {/* Pinned to the open country panel */}
           <input type="hidden" name="countryId" value={scope.countryId} />
-          <p className="rounded-lg bg-teal-50 px-3 py-2 text-sm text-teal-800">
+          <p className="rounded-lg bg-aqua px-3 py-2 text-sm text-teal-dark">
             Adding to <b>{scope.countryName}</b>
           </p>
           <Field label="City name">
@@ -61,8 +61,8 @@ export default async function CitiesPage({
 
       <Table head={["City", "Country", "Facilities", "Active", "Actions"]}>
         {cities.map((city) => (
-          <tr key={city.id} className="text-slate-700">
-            <td className="px-4 py-3 font-medium text-slate-900">{city.name}</td>
+          <tr key={city.id} className="text-navy">
+            <td className="px-4 py-3 font-medium text-navy">{city.name}</td>
             <td className="px-4 py-3">{city.country.name}</td>
             <td className="px-4 py-3">{city._count.facilities}</td>
             <td className="px-4 py-3">{city.isActive ? "✅" : "⬜"}</td>
@@ -99,3 +99,4 @@ export default async function CitiesPage({
     </div>
   );
 }
+

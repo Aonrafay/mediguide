@@ -49,7 +49,7 @@ export default async function AdminLanguagesPage({
       >
         <Link
           href="/admin/translations"
-          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+          className="rounded-lg border border-gray-bg px-4 py-2 text-sm font-medium text-navy/75 transition hover:bg-gray-bg"
         >
           🌐 Open Translations editor
         </Link>
@@ -94,10 +94,10 @@ export default async function AdminLanguagesPage({
         head={["Language", "Code", "Direction", "Translations", "Status", "Actions"]}
       >
         {languages.map((language) => (
-          <tr key={language.code} className="text-slate-700">
-            <td className="px-4 py-3 font-medium text-slate-900">
+          <tr key={language.code} className="text-navy">
+            <td className="px-4 py-3 font-medium text-navy">
               {LOCALE_FLAGS[language.code] ?? "🌐"} {language.nativeName}
-              <span className="text-xs text-slate-400"> ({language.name})</span>
+              <span className="text-xs text-navy/35"> ({language.name})</span>
             </td>
             <td className="px-4 py-3">{language.code}</td>
             <td className="px-4 py-3">{language.direction.toUpperCase()}</td>
@@ -113,7 +113,7 @@ export default async function AdminLanguagesPage({
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <Link
                   href={`/admin/translations?lang=${language.code}`}
-                  className="rounded-lg px-2.5 py-1 font-medium text-teal-700 ring-1 ring-teal-200 transition hover:bg-teal-50"
+                  className="rounded-lg px-2.5 py-1 font-medium text-teal ring-1 ring-teal-200 transition hover:bg-aqua"
                 >
                   Translate
                 </Link>
@@ -122,7 +122,7 @@ export default async function AdminLanguagesPage({
                     <input type="hidden" name="code" value={language.code} />
                     <button
                       type="submit"
-                      className="rounded-lg px-2.5 py-1 font-medium text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50"
+                      className="rounded-lg px-2.5 py-1 font-medium text-navy ring-1 ring-gray-bg transition hover:bg-gray-bg"
                     >
                       Set default
                     </button>
@@ -133,7 +133,7 @@ export default async function AdminLanguagesPage({
                     <input type="hidden" name="code" value={language.code} />
                     <button
                       type="submit"
-                      className="rounded-lg px-2.5 py-1 font-medium text-amber-700 ring-1 ring-amber-200 transition hover:bg-amber-50"
+                      className="rounded-lg px-2.5 py-1 font-medium text-navy ring-1 ring-teal/50 transition hover:bg-aqua"
                     >
                       {language.isActive ? "Disable" : "Enable"}
                     </button>
@@ -149,7 +149,7 @@ export default async function AdminLanguagesPage({
                 {!UI_LOCALES.includes(language.code as "en") && (
                   <span
                     title="UI strings fall back to English for this language"
-                    className="text-slate-400"
+                    className="text-navy/35"
                   >
                     (UI: EN)
                   </span>
@@ -162,3 +162,4 @@ export default async function AdminLanguagesPage({
     </div>
   );
 }
+

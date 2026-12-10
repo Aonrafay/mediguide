@@ -11,27 +11,27 @@ export default async function FaqPage() {
     <main className="mx-auto max-w-3xl px-4 py-12">
       <header className="text-center">
         <p className="text-4xl">❓</p>
-        <h1 className="mt-3 text-4xl font-bold text-slate-900">{t("faq.title")}</h1>
-        <p className="mt-3 text-slate-500">{t("faq.subtitle")}</p>
+        <h1 className="mt-3 text-4xl font-bold text-navy">{t("faq.title")}</h1>
+        <p className="mt-3 text-navy/55">{t("faq.subtitle")}</p>
       </header>
 
       <div className="mt-10 space-y-10">
         {FAQ_CATEGORIES.map((category) => (
           <section key={category.key}>
-            <h2 className="text-xl font-bold text-teal-700">{t(category.key)}</h2>
+            <h2 className="text-xl font-bold text-teal">{t(category.key)}</h2>
             <div className="mt-4 space-y-3">
               {category.items.map((item) => (
                 <details
                   key={item.q}
-                  className="group rounded-2xl border border-slate-200 bg-white p-4 open:shadow-sm"
+                  className="group rounded-2xl border border-gray-bg bg-white p-4 open:shadow-sm"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between gap-3 font-semibold text-slate-900 marker:content-none">
+                  <summary className="flex cursor-pointer items-center justify-between gap-3 font-semibold text-navy marker:content-none">
                     {item.q}
-                    <span className="text-teal-600 transition group-open:rotate-45">
+                    <span className="text-teal transition group-open:rotate-45">
                       ＋
                     </span>
                   </summary>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-3 text-sm leading-relaxed text-navy/75">
                     {item.a}
                   </p>
                 </details>
@@ -41,12 +41,13 @@ export default async function FaqPage() {
         ))}
       </div>
 
-      <p className="mt-12 rounded-2xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
+      <p className="mt-12 rounded-2xl border border-dashed border-gray-bg p-6 text-center text-sm text-navy/55">
         {t("contact.subtitle")}{" "}
-        <a href="/contact" className="font-semibold text-teal-700 hover:underline">
+        <a href="/contact" className="font-semibold text-teal hover:underline">
           {t("nav.contact")} →
         </a>
       </p>
     </main>
   );
 }
+

@@ -64,8 +64,8 @@ export default async function SpecialtiesPage({
 
       <Table head={["Specialty", "Icon", "Doctors", "Active", "Actions"]}>
         {specialties.map((specialty) => (
-          <tr key={specialty.id} className="text-slate-700">
-            <td className="px-4 py-3 font-medium text-slate-900">{specialty.name}</td>
+          <tr key={specialty.id} className="text-navy">
+            <td className="px-4 py-3 font-medium text-navy">{specialty.name}</td>
             <td className="px-4 py-3">{specialty.icon ?? "—"}</td>
             <td className="px-4 py-3">{specialty._count.doctors}</td>
             <td className="px-4 py-3">{specialty.isActive ? "✅" : "⬜"}</td>
@@ -117,3 +117,4 @@ export default async function SpecialtiesPage({
     </div>
   );
 }
+

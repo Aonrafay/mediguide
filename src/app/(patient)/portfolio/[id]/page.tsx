@@ -20,8 +20,8 @@ const SOCIAL_META: Record<string, { icon: string; label: string; labelKey?: stri
 
 const TIER_BADGES: Record<string, { label: string; className: string }> = {
   BASIC: { label: "BASIC PARTNER", className: "bg-white/20 text-white" },
-  PRO: { label: "PRO PARTNER", className: "bg-sky-400 text-sky-950" },
-  PREMIUM: { label: "PREMIUM PARTNER", className: "bg-amber-400 text-amber-950" },
+  PRO: { label: "PRO PARTNER", className: "bg-teal text-white" },
+  PREMIUM: { label: "PREMIUM PARTNER", className: "bg-teal-dark text-white" },
 };
 
 export async function generateMetadata({ params }: Props) {
@@ -81,7 +81,7 @@ export default async function PortfolioPage({ params }: Props) {
   return (
     <main>
       {/* Cover banner */}
-      <section className="bg-gradient-to-r from-slate-900 via-teal-900 to-teal-700 text-white">
+      <section className="bg-gradient-to-r from-teal-dark via-teal-dark to-teal-700 text-white">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-full bg-white/10 px-3 py-1 text-sm">
@@ -95,18 +95,18 @@ export default async function PortfolioPage({ params }: Props) {
               </span>
             )}
             {facility.isVerified && (
-              <span className="rounded-full bg-emerald-400/20 px-3 py-1 text-sm text-emerald-50">
+              <span className="rounded-full bg-aqua/20 px-3 py-1 text-sm text-navy">
                 ✓ {t("facility.verified")}
               </span>
             )}
           </div>
           <h1 className="mt-4 text-4xl font-bold sm:text-5xl">{facility.name}</h1>
           {facility.portfolioTagline && (
-            <p className="mt-3 max-w-2xl text-lg text-teal-50">
+            <p className="mt-3 max-w-2xl text-lg text-white">
               {facility.portfolioTagline}
             </p>
           )}
-          <p className="mt-3 text-sm text-teal-100">
+          <p className="mt-3 text-sm text-white">
             📍 {facility.address} — {facility.city.name},{" "}
             {flagEmoji(facility.city.country.code)} {facility.city.country.name}
           </p>
@@ -114,7 +114,7 @@ export default async function PortfolioPage({ params }: Props) {
           {/* Social links */}
           {Object.keys(socials).length > 0 && (
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wide text-teal-200">
+              <span className="text-xs font-semibold uppercase tracking-wide text-white">
                 {t("pf.followUs")}:
               </span>
               {Object.entries(socials).map(([key, url]) => {
@@ -161,10 +161,10 @@ export default async function PortfolioPage({ params }: Props) {
           <div className="space-y-10">
             {facility.description && (
               <section>
-                <h2 className="text-xl font-bold text-slate-900">
+                <h2 className="text-xl font-bold text-navy">
                   {t("facility.about")}
                 </h2>
-                <p className="mt-2 leading-relaxed text-slate-600">
+                <p className="mt-2 leading-relaxed text-navy/75">
                   {facility.description}
                 </p>
               </section>
@@ -172,16 +172,16 @@ export default async function PortfolioPage({ params }: Props) {
 
             {services.length > 0 && (
               <section>
-                <h2 className="text-xl font-bold text-slate-900">
+                <h2 className="text-xl font-bold text-navy">
                   {t("pf.servicesTitle")}
                 </h2>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {services.map((service) => (
                     <div
                       key={service}
-                      className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700"
+                      className="flex items-center gap-3 rounded-xl border border-gray-bg bg-white px-4 py-3 text-sm font-medium text-navy"
                     >
-                      <span className="text-teal-600">✔</span> {service}
+                      <span className="text-teal">✔</span> {service}
                     </div>
                   ))}
                 </div>
@@ -190,7 +190,7 @@ export default async function PortfolioPage({ params }: Props) {
 
             {/* Team */}
             <section>
-              <h2 className="text-xl font-bold text-slate-900">
+              <h2 className="text-xl font-bold text-navy">
                 {t("pf.team")} ({facility.doctors.length})
               </h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -198,14 +198,14 @@ export default async function PortfolioPage({ params }: Props) {
                   <Link
                     key={doctor.id}
                     href={`/doctor/${doctor.id}`}
-                    className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-teal-300 hover:shadow-sm"
+                    className="flex items-center gap-3 rounded-2xl border border-gray-bg bg-white p-4 transition hover:border-teal hover:shadow-sm"
                   >
                     <Avatar name={doctor.name} size="h-12 w-12 text-sm" />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-semibold text-slate-900">
+                      <p className="truncate font-semibold text-navy">
                         {doctor.name}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-navy/55">
                         {doctor.specialty.icon} {doctor.specialty.name}
                       </p>
                       {doctor.reviewCount > 0 && (
@@ -220,26 +220,26 @@ export default async function PortfolioPage({ params }: Props) {
             {/* Reviews */}
             {reviews.length > 0 && (
               <section>
-                <h2 className="text-xl font-bold text-slate-900">
+                <h2 className="text-xl font-bold text-navy">
                   {t("pf.reviews")}
                 </h2>
                 <div className="mt-4 space-y-4">
                   {reviews.map((review) => (
                     <div
                       key={review.id}
-                      className="rounded-2xl border border-slate-200 bg-white p-5"
+                      className="rounded-2xl border border-gray-bg bg-white p-5"
                     >
                       <div className="flex items-center justify-between">
-                        <p className="font-semibold text-slate-800">
+                        <p className="font-semibold text-navy">
                           {review.patient.name}
-                          <span className="ms-2 text-xs font-normal text-slate-400">
+                          <span className="ms-2 text-xs font-normal text-navy/35">
                             on {review.doctor.name}
                           </span>
                         </p>
                         <Stars rating={review.rating} />
                       </div>
                       {review.comment && (
-                        <p className="mt-2 text-sm text-slate-600">{review.comment}</p>
+                        <p className="mt-2 text-sm text-navy/75">{review.comment}</p>
                       )}
                     </div>
                   ))}
@@ -250,31 +250,31 @@ export default async function PortfolioPage({ params }: Props) {
 
           {/* Sidebar */}
           <aside className="space-y-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h3 className="font-bold text-slate-900">{t("doctor.bookTitle")}</h3>
-              <p className="mt-1 text-sm text-slate-500">
+            <div className="rounded-2xl border border-gray-bg bg-white p-5">
+              <h3 className="font-bold text-navy">{t("doctor.bookTitle")}</h3>
+              <p className="mt-1 text-sm text-navy/55">
                 {t("pf.bookWith")}
               </p>
               <a
                 href={`/facility/${facility.id}`}
-                className="mt-4 block rounded-lg bg-teal-600 px-4 py-2.5 text-center font-semibold text-white transition hover:bg-teal-700"
+                className="mt-4 block rounded-lg bg-teal px-4 py-2.5 text-center font-semibold text-white transition hover:bg-teal-dark"
               >
                 {t("facility.doctors", { n: facility.doctors.length })}
               </a>
             </div>
 
             {facility.openingHours && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                <h3 className="font-bold text-slate-900">{t("pf.hours")}</h3>
-                <p className="mt-2 text-sm text-slate-600">
+              <div className="rounded-2xl border border-gray-bg bg-white p-5">
+                <h3 className="font-bold text-navy">{t("pf.hours")}</h3>
+                <p className="mt-2 text-sm text-navy/75">
                   🕐 {facility.openingHours}
                 </p>
               </div>
             )}
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h3 className="font-bold text-slate-900">{t("facility.contact")}</h3>
-              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+            <div className="rounded-2xl border border-gray-bg bg-white p-5">
+              <h3 className="font-bold text-navy">{t("facility.contact")}</h3>
+              <ul className="mt-3 space-y-2 text-sm text-navy/75">
                 {facility.phone && <li>📞 {facility.phone}</li>}
                 {facility.email && <li>✉️ {facility.email}</li>}
                 <li>

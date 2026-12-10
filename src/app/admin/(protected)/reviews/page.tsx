@@ -63,8 +63,8 @@ export default async function AdminReviewsPage({
             href={`/admin/reviews?filter=${f}`}
             className={`rounded-full px-3 py-1.5 text-sm font-medium ${
               filterValue === f
-                ? "bg-teal-600 text-white"
-                : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                ? "bg-teal text-white"
+                : "bg-white text-navy/75 ring-1 ring-gray-bg hover:bg-gray-bg"
             }`}
           >
             {f === "PENDING" ? "Pending approval" : "Approved"}
@@ -74,21 +74,21 @@ export default async function AdminReviewsPage({
 
       <Table head={["Patient", "Doctor", "Rating", "Comment", "Date", "Actions"]}>
         {reviews.map((review) => (
-          <tr key={review.id} className="text-slate-700">
+          <tr key={review.id} className="text-navy">
             <td className="px-4 py-3">
-              <p className="font-medium text-slate-900">{review.patient.name}</p>
-              <p className="text-xs text-slate-400">{review.patient.email}</p>
+              <p className="font-medium text-navy">{review.patient.name}</p>
+              <p className="text-xs text-navy/35">{review.patient.email}</p>
             </td>
             <td className="px-4 py-3">
-              <p className="font-medium text-slate-900">{review.doctor.name}</p>
-              <p className="text-xs text-slate-400">{review.doctor.specialty.name}</p>
+              <p className="font-medium text-navy">{review.doctor.name}</p>
+              <p className="text-xs text-navy/35">{review.doctor.specialty.name}</p>
             </td>
             <td className="px-4 py-3">
-              <span className="text-amber-400">{"★".repeat(review.rating)}</span>
-              <span className="text-slate-300">{"★".repeat(5 - review.rating)}</span>
+              <span className="text-navy/35">{"★".repeat(review.rating)}</span>
+              <span className="text-navy/35">{"★".repeat(5 - review.rating)}</span>
             </td>
             <td className="max-w-xs px-4 py-3">
-              {review.comment ?? <span className="text-slate-400">—</span>}
+              {review.comment ?? <span className="text-navy/35">—</span>}
             </td>
             <td className="px-4 py-3 text-xs">{formatDate(review.createdAt)}</td>
             <td className="px-4 py-3">
@@ -99,7 +99,7 @@ export default async function AdminReviewsPage({
                     <input type="hidden" name="approve" value="1" />
                     <button
                       type="submit"
-                      className="rounded-lg px-2.5 py-1 font-medium text-emerald-700 ring-1 ring-emerald-200 transition hover:bg-emerald-50"
+                      className="rounded-lg px-2.5 py-1 font-medium text-teal-dark ring-1 ring-teal/50 transition hover:bg-aqua"
                     >
                       Approve
                     </button>
@@ -111,7 +111,7 @@ export default async function AdminReviewsPage({
                     <input type="hidden" name="approve" value="0" />
                     <button
                       type="submit"
-                      className="rounded-lg px-2.5 py-1 font-medium text-amber-700 ring-1 ring-amber-200 transition hover:bg-amber-50"
+                      className="rounded-lg px-2.5 py-1 font-medium text-navy ring-1 ring-teal/50 transition hover:bg-aqua"
                     >
                       Unpublish
                     </button>
@@ -132,7 +132,7 @@ export default async function AdminReviewsPage({
         ))}
         {reviews.length === 0 && (
           <tr>
-            <td colSpan={6} className="px-4 py-10 text-center text-slate-400">
+            <td colSpan={6} className="px-4 py-10 text-center text-navy/35">
               No reviews here right now.
             </td>
           </tr>
@@ -141,3 +141,4 @@ export default async function AdminReviewsPage({
     </div>
   );
 }
+

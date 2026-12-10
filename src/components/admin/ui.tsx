@@ -39,8 +39,8 @@ export function EntityDialog({
         onClick={open}
         className={
           openLabel === undefined
-            ? "rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-700"
-            : "font-medium text-teal-700 hover:underline"
+            ? "rounded-lg bg-teal px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-dark"
+            : "font-medium text-teal hover:underline"
         }
       >
         {openLabel ?? trigger}
@@ -55,11 +55,11 @@ export function EntityDialog({
       >
         <div className="max-h-[85vh] overflow-y-auto p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900">{title}</h2>
+            <h2 className="text-lg font-bold text-navy">{title}</h2>
             <button
               type="button"
               onClick={close}
-              className="rounded-lg px-2 py-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+              className="rounded-lg px-2 py-1 text-navy/35 transition hover:bg-gray-bg hover:text-navy/75"
               aria-label="Close"
             >
               ✕
@@ -71,7 +71,7 @@ export function EntityDialog({
               <button
                 type="button"
                 onClick={close}
-                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+                className="rounded-lg border border-gray-bg px-4 py-2 text-sm font-medium text-navy/75 transition hover:bg-gray-bg"
               >
                 Cancel
               </button>
@@ -122,7 +122,7 @@ export function SubmitButton({ label = "Save" }: { label?: string }) {
     <button
       type="submit"
       disabled={pending}
-      className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
+      className="rounded-lg bg-teal px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-dark disabled:opacity-60"
     >
       {pending ? "Saving…" : label}
     </button>

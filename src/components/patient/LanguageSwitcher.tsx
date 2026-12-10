@@ -27,8 +27,8 @@ export default function LanguageSwitcher({
       action={setLocale}
       className={`${
         variant === "pill"
-          ? "hidden items-center gap-1 rounded-full border border-slate-200 px-2 py-1 sm:inline-flex"
-          : "flex w-full items-center gap-2 rounded-full bg-slate-50 px-3 py-2"
+          ? "hidden items-center gap-1 rounded-full border border-gray-bg px-2 py-1 sm:inline-flex"
+          : "flex w-full items-center gap-2 rounded-full bg-gray-bg px-3 py-2"
       }`}
     >
       <input type="hidden" name="path" value={pathname} />
@@ -37,7 +37,7 @@ export default function LanguageSwitcher({
         name="locale"
         defaultValue={current}
         onChange={(event) => event.currentTarget.form?.requestSubmit()}
-        className="w-full bg-transparent text-sm font-medium text-slate-600 outline-none"
+        className="w-full bg-transparent text-sm font-medium text-navy/75 outline-none"
         aria-label="Language"
       >
         {languages.map((language) => (
@@ -50,3 +50,4 @@ export default function LanguageSwitcher({
     </form>
   );
 }
+

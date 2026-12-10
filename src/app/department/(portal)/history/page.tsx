@@ -43,17 +43,17 @@ export default async function DepartmentHistoryPage() {
 
       <Table head={["Patient", "Doctor", "When", "Mode", "Status", "Note", "Decided"]}>
         {appointments.map((appt) => (
-          <tr key={appt.id} className="text-slate-700">
-            <td className="px-4 py-3 font-medium text-slate-900">
+          <tr key={appt.id} className="text-navy">
+            <td className="px-4 py-3 font-medium text-navy">
               {appt.patient.name}
             </td>
             <td className="px-4 py-3">
               <p>{appt.doctor.name}</p>
-              <p className="text-xs text-slate-400">{appt.doctor.specialty.name}</p>
+              <p className="text-xs text-navy/35">{appt.doctor.specialty.name}</p>
             </td>
             <td className="px-4 py-3">
               {formatDateUTC(appt.date)}{" "}
-              <span className="text-xs text-slate-400">· {appt.timeSlot}</span>
+              <span className="text-xs text-navy/35">· {appt.timeSlot}</span>
             </td>
             <td className="px-4 py-3">
               {appt.mode === "VIDEO" ? "🎥" : "🏥"}{" "}
@@ -62,16 +62,16 @@ export default async function DepartmentHistoryPage() {
             <td className="px-4 py-3">
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                  statusColors[appt.status] ?? "bg-slate-100 text-slate-600"
+                  statusColors[appt.status] ?? "bg-gray-bg text-navy/75"
                 }`}
               >
                 {APPOINTMENT_STATUS_LABELS[appt.status as AppointmentStatus]}
               </span>
             </td>
-            <td className="max-w-xs px-4 py-3 text-xs text-slate-500">
+            <td className="max-w-xs px-4 py-3 text-xs text-navy/55">
               {appt.departmentNote ?? "—"}
             </td>
-            <td className="px-4 py-3 text-xs text-slate-500">
+            <td className="px-4 py-3 text-xs text-navy/55">
               {appt.departmentDecidedAt
                 ? new Date(appt.departmentDecidedAt).toLocaleString("en-US", {
                     month: "short",
@@ -85,7 +85,7 @@ export default async function DepartmentHistoryPage() {
         ))}
         {appointments.length === 0 && (
           <tr>
-            <td colSpan={7} className="px-4 py-10 text-center text-slate-400">
+            <td colSpan={7} className="px-4 py-10 text-center text-navy/35">
               No decisions yet.
             </td>
           </tr>
@@ -94,3 +94,4 @@ export default async function DepartmentHistoryPage() {
     </div>
   );
 }
+

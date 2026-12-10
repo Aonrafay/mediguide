@@ -171,23 +171,23 @@ export default async function FacilitiesPage({
 
       <Table head={["Facility", "Type", "City", "Doctors", "Verified", "Actions"]}>
         {facilities.map((facility) => (
-          <tr key={facility.id} className="text-slate-700">
+          <tr key={facility.id} className="text-navy">
             <td className="px-4 py-3">
-              <p className="font-medium text-slate-900">{facility.name}</p>
-              <p className="text-xs text-slate-400">{facility.address}</p>
+              <p className="font-medium text-navy">{facility.name}</p>
+              <p className="text-xs text-navy/35">{facility.address}</p>
             </td>
             <td className="px-4 py-3">
               {facility.type.icon} {facility.type.name}
             </td>
             <td className="px-4 py-3">
               {facility.city.name}
-              <span className="text-xs text-slate-400"> · {facility.city.country.name}</span>
+              <span className="text-xs text-navy/35"> · {facility.city.country.name}</span>
             </td>
             <td className="px-4 py-3">
               {facility._count.doctors}{" "}
               <Link
                 href={`/admin/doctors?facility=${facility.id}`}
-                className="text-xs text-teal-700 hover:underline"
+                className="text-xs text-teal hover:underline"
               >
                 (view)
               </Link>
@@ -197,7 +197,7 @@ export default async function FacilitiesPage({
               <div className="flex items-center gap-3">
                 <Link
                   href={`/admin/facilities/${facility.id}/bookings`}
-                  className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-teal-700 transition hover:bg-teal-50"
+                  className="rounded-lg border border-gray-bg px-3 py-1.5 text-xs font-medium text-teal transition hover:bg-aqua"
                   title="View this facility's bookings"
                 >
                   📋 Bookings
@@ -308,7 +308,7 @@ function PortfolioFields({
           </select>
         </Field>
       </FieldRow>
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+      <p className="text-xs font-semibold uppercase tracking-wide text-navy/35">
         Social links (empty = hidden)
       </p>
       <FieldRow>
@@ -333,3 +333,4 @@ function PortfolioFields({
     </>
   );
 }
+

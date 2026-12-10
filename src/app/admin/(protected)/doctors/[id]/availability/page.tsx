@@ -56,7 +56,7 @@ export default async function AvailabilityPage({
       >
         <Link
           href="/admin/doctors"
-          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+          className="rounded-lg border border-gray-bg px-4 py-2 text-sm font-medium text-navy/75 transition hover:bg-gray-bg"
         >
           ← Back to doctors
         </Link>
@@ -108,8 +108,8 @@ export default async function AvailabilityPage({
 
       <Table head={["Day", "Mode", "Window", "Slot", "Actions"]}>
         {doctor.availability.map((window) => (
-          <tr key={window.id} className="text-slate-700">
-            <td className="px-4 py-3 font-medium text-slate-900">
+          <tr key={window.id} className="text-navy">
+            <td className="px-4 py-3 font-medium text-navy">
               {WEEKDAYS[window.dayOfWeek] ?? "—"}
             </td>
             <td className="px-4 py-3">{AVAILABILITY_MODE_LABELS[window.mode as "BOTH"] ?? window.mode}</td>
@@ -128,7 +128,7 @@ export default async function AvailabilityPage({
         ))}
         {doctor.availability.length === 0 && (
           <tr>
-            <td colSpan={5} className="px-4 py-8 text-center text-slate-400">
+            <td colSpan={5} className="px-4 py-8 text-center text-navy/35">
               No availability yet — add the first window above.
             </td>
           </tr>
