@@ -9,8 +9,8 @@ type Props = {
   labels: WorldMapLabels;
   selectedCode: string | null;
   selectedCityId: string | null;
-  /** Pre-formatted "≈ X km from you" label for the selected city, or null. */
-  distanceLabel: string | null;
+  /** Per-facility "≈ X km from you" labels keyed by facility id. */
+  facilityDistances: Record<string, string>;
   locationStatus: "idle" | "asking" | "ready" | "denied" | "unavailable";
   onSelectCountry: (code: string) => void;
   onSelectCity: (id: string) => void;
@@ -30,7 +30,7 @@ export default function MapPanel({
   labels,
   selectedCode,
   selectedCityId,
-  distanceLabel,
+  facilityDistances,
   locationStatus,
   onSelectCountry,
   onSelectCity,
@@ -161,12 +161,12 @@ export default function MapPanel({
                   <span className="min-w-0">
                     <span className="block truncate font-semibold">{entry.name}</span>
                     <span className="block text-xs text-navy/55">{entry.doctorsLabel}</span>
-                    {distanceLabel && (
+                    {facilityDistances[entry.id] && (
                       <span className="block text-xs font-medium text-teal">
-                        📍 {distanceLabel}
+                        📍 {facilityDistances[entry.id]}
                       </span>
                     )}
-                    {!distanceLabel && locationStatus === "asking" && (
+                    {!facilityDistances[entry.id] && locationStatus === "asking" && (
                       <span className="block text-xs text-navy/45">
                         {labels.distanceMeasuring}
                       </span>

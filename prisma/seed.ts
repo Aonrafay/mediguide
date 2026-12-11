@@ -125,6 +125,8 @@ async function main() {
     name: string;
     city: string;
     type: string;
+    lat?: number;
+    lng?: number;
     doctors: {
       name: string;
       specialty: string;
@@ -141,6 +143,8 @@ async function main() {
       name: "Lahore General Hospital",
       city: "Lahore",
       type: "Hospital",
+      lat: 31.5497,
+      lng: 74.3436,
       doctors: [
         { name: "Dr. Ahmed Hassan", specialty: "Cardiology", qualification: "MBBS, FCPS (Cardiology)", experienceYears: 14, inPersonFee: 2500, videoFee: 1800, gender: "MALE" },
         { name: "Dr. Fatima Khan", specialty: "Pediatrics", qualification: "MBBS, MCPS (Pediatrics)", experienceYears: 9, inPersonFee: 1800, videoFee: 1200, gender: "FEMALE" },
@@ -151,6 +155,8 @@ async function main() {
       name: "City Care Clinic",
       city: "Lahore",
       type: "Clinic",
+      lat: 31.5163,
+      lng: 74.3069,
       doctors: [
         { name: "Dr. Ayesha Malik", specialty: "Dermatology", qualification: "MBBS, MCPS (Derm)", experienceYears: 7, inPersonFee: 2000, videoFee: 1500, gender: "FEMALE" },
         { name: "Dr. Usman Tariq", specialty: "Dental Care", qualification: "BDS, MDS", experienceYears: 8, inPersonFee: 1500, videoFee: null, gender: "MALE" },
@@ -160,6 +166,8 @@ async function main() {
       name: "Shifa Medical Complex",
       city: "Karachi",
       type: "Medical Complex",
+      lat: 24.8607,
+      lng: 67.0344,
       doctors: [
         { name: "Dr. Sana Iqbal", specialty: "Neurology", qualification: "MBBS, FCPS (Neuro)", experienceYears: 12, inPersonFee: 3000, videoFee: 2200, gender: "FEMALE" },
         { name: "Dr. Omar Sheikh", specialty: "General Medicine", qualification: "MBBS", experienceYears: 5, inPersonFee: 1200, videoFee: 900, gender: "MALE" },
@@ -169,6 +177,8 @@ async function main() {
       name: "Marina Health Hospital",
       city: "Dubai",
       type: "Hospital",
+      lat: 25.0805,
+      lng: 55.1403,
       doctors: [
         { name: "Dr. Layla Al-Mansoori", specialty: "Gynecology", qualification: "MBBS, DGO", experienceYears: 13, inPersonFee: 350, videoFee: 250, gender: "FEMALE" },
         { name: "Dr. Khalid Al-Farsi", specialty: "ENT", qualification: "MBBS, MS (ENT)", experienceYears: 10, inPersonFee: 300, videoFee: 200, gender: "MALE" },
@@ -178,6 +188,8 @@ async function main() {
       name: "Bosphorus Medical Center",
       city: "Istanbul",
       type: "Medical Complex",
+      lat: 41.0377,
+      lng: 28.9857,
       doctors: [
         { name: "Dr. Emre Yılmaz", specialty: "Ophthalmology", qualification: "MD, PhD (Ophthal)", experienceYears: 15, inPersonFee: 800, videoFee: 600, gender: "MALE" },
       ],
@@ -201,6 +213,8 @@ async function main() {
       description: `${seed.type} providing quality healthcare in ${seed.city}.`,
       phone: "+92-300-0000000",
       email: `info@${seed.name.toLowerCase().replace(/[^a-z]+/g, "")}.com`,
+      lat: seed.lat ?? null,
+      lng: seed.lng ?? null,
       cityId: city.id,
       typeId: typeMap.get(seed.type)!,
       isVerified: true,

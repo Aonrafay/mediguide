@@ -124,6 +124,8 @@ export default async function HomePage() {
             name: tr("Facility", facility.id, "name", facility.name),
             icon: facility.type.icon ?? "🏥",
             doctorsLabel: t("home.mapNDoctors", { n: facility._count.doctors }),
+            lat: facility.lat,
+            lng: facility.lng,
           })),
         }));
 

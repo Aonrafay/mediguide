@@ -10,6 +10,9 @@ export type MapFacility = {
   icon: string;
   /** Pre-translated "👨‍⚕️ 3 doctors" label. */
   doctorsLabel: string;
+  /** Exact coordinates when the DB has them (null = fall back to city centre). */
+  lat: number | null;
+  lng: number | null;
 };
 
 /** Facility pin drawn on the focused globe (spread around its city centre). */

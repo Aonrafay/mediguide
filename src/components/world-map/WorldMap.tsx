@@ -123,12 +123,16 @@ export default function WorldMap({
     [country, cityId]
   );
 
-  // Facility pins for the selected city, spread in a small ring so each is
-  // individually clickable instead of stacking on the city centre.
+  // Facility pins for the selected city. Uses exact DB coordinates when the
+  // facility has them; otherwise falls back to the city centre spread in a
+  // small ring so each pin is still individually clickable.
   const facilityMarkers = useMemo<MapFacilityMarker[]>(() => {
     if (!city) return [];
     const count = city.facilities.length;
     return city.facilities.map((entry, index) => {
+      if (entry.lat != null && entry.lng != null) {
+        return { id: entry.id, name: entry.name, lat: entry.lat, lng: entry.lng };
+      }
       const pos = spreadAround({ lat: city.lat, lng: city.lng }, count, index);
       return { id: entry.id, name: entry.name, lat: pos.lat, lng: pos.lng };
     });
@@ -144,12 +148,17 @@ export default function WorldMap({
     }));
   }, [userLatLng, facilityMarkers]);
 
-  // Distance label shared by the globe panel (computed once per city).
-  const distanceLabel = useMemo(() => {
-    if (!city || !userLatLng) return null;
-    const km = haversineKm(userLatLng, { lat: city.lat, lng: city.lng });
-    return labels.distanceKm.replace("{n}", formatKm(km));
-  }, [city, userLatLng, labels.distanceKm]);
+  // Distance label per facility — now accurate to the facility's own
+  // coordinates when the DB has them (city centre otherwise).
+  const facilityDistances = useMemo<Record<string, string>>(() => {
+    if (!userLatLng) return {};
+    const map: Record<string, string> = {};
+    for (const facility of facilityMarkers) {
+      const km = haversineKm(userLatLng, { lat: facility.lat, lng: facility.lng });
+      map[facility.id] = labels.distanceKm.replace("{n}", formatKm(km));
+    }
+    return map;
+  }, [userLatLng, facilityMarkers, labels.distanceKm]);
 
   const selectCountry = useCallback((nextCode: string) => {
     setCode(nextCode);
@@ -206,7 +215,7 @@ export default function WorldMap({
           labels={labels}
           selectedCode={code}
           selectedCityId={cityId}
-          distanceLabel={distanceLabel}
+          facilityDistances={facilityDistances}
           locationStatus={location.status}
           onSelectCountry={selectCountry}
           onSelectCity={selectCity}

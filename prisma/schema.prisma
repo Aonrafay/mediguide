@@ -80,6 +80,8 @@ model Facility {
   email       String?
   images      String   @default("[]") // JSON array of image URLs
   mapUrl      String?
+  lat         Float?   // exact latitude (null = fall back to city centre)
+  lng         Float?   // exact longitude (null = fall back to city centre)
   isVerified  Boolean  @default(false)
   isActive    Boolean  @default(true)
   cityId      String
