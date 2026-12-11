@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { spreadAround } from "@/lib/geo";
+import CityMap from "./CityMap";
 import Globe, { ZOOM } from "./Globe";
 import MapPanel from "./MapPanel";
 import type { MapCountry, MapFacilityMarker, WorldMapLabels } from "./types";
@@ -130,11 +131,17 @@ export default function WorldMap({
     if (!city) return [];
     const count = city.facilities.length;
     return city.facilities.map((entry, index) => {
+      const base = {
+        id: entry.id,
+        name: entry.name,
+        icon: entry.icon,
+        booked: entry.booked,
+      };
       if (entry.lat != null && entry.lng != null) {
-        return { id: entry.id, name: entry.name, lat: entry.lat, lng: entry.lng };
+        return { ...base, lat: entry.lat, lng: entry.lng };
       }
       const pos = spreadAround({ lat: city.lat, lng: city.lng }, count, index);
-      return { id: entry.id, name: entry.name, lat: pos.lat, lng: pos.lng };
+      return { ...base, lat: pos.lat, lng: pos.lng };
     });
   }, [city]);
 
@@ -192,22 +199,36 @@ export default function WorldMap({
               "radial-gradient(circle at 50% 38%, #10404f 0%, #071b2b 62%, #030e16 100%)",
           }}
         >
-          <Globe
-            countries={countries}
-            cities={cityMarkers}
-            facilities={facilityMarkers}
-            userLocation={userLatLng}
-            distanceArcs={distanceArcs}
-            selectedCode={code}
-            focus={focus}
-            focusDistance={focusDistance}
-            onSelectCountry={selectCountry}
-            onSelectCity={selectCity}
-            onSelectFacility={selectFacility}
-          />
-          <p className="pointer-events-none absolute inset-x-0 bottom-3 z-10 text-center text-[11px] text-white/45">
-            {labels.hint}
-          </p>
+          {city ? (
+            /* City level → real street map with every road, plus our pins */
+            <CityMap
+              city={{ name: city.name, lat: city.lat, lng: city.lng }}
+              facilities={facilityMarkers}
+              userLatLng={userLatLng}
+              distanceArcs={distanceArcs}
+              labels={labels}
+            />
+          ) : (
+            /* World / country level → 3D globe */
+            <>
+              <Globe
+                countries={countries}
+                cities={cityMarkers}
+                facilities={facilityMarkers}
+                userLocation={userLatLng}
+                distanceArcs={distanceArcs}
+                selectedCode={code}
+                focus={focus}
+                focusDistance={focusDistance}
+                onSelectCountry={selectCountry}
+                onSelectCity={selectCity}
+                onSelectFacility={selectFacility}
+              />
+              <p className="pointer-events-none absolute inset-x-0 bottom-3 z-10 text-center text-[11px] text-white/45">
+                {labels.hint}
+              </p>
+            </>
+          )}
         </div>
 
         <MapPanel

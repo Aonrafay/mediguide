@@ -34,6 +34,8 @@ function facilityFormFields(
     mapUrl: string | null;
     images: string;
     isVerified: boolean;
+    lat: number | null;
+    lng: number | null;
   }
 ) {
   let imagesValue = "";
@@ -110,6 +112,38 @@ function facilityFormFields(
       <Field label="Map URL" hint="Optional Google Maps link">
         <input name="mapUrl" defaultValue={facility?.mapUrl ?? ""} className={inputClass} />
       </Field>
+      <FieldRow>
+        <Field
+          label="Latitude"
+          hint="Exact GPS latitude — where the pin appears on the patient map"
+        >
+          <input
+            name="lat"
+            type="number"
+            step="any"
+            min={-90}
+            max={90}
+            defaultValue={facility?.lat ?? ""}
+            className={inputClass}
+            placeholder="31.5497"
+          />
+        </Field>
+        <Field
+          label="Longitude"
+          hint="Exact GPS longitude — leave both empty to use the city centre"
+        >
+          <input
+            name="lng"
+            type="number"
+            step="any"
+            min={-180}
+            max={180}
+            defaultValue={facility?.lng ?? ""}
+            className={inputClass}
+            placeholder="74.3436"
+          />
+        </Field>
+      </FieldRow>
       <Field label="Image URLs" hint="Comma-separated URLs (Cloudinary later)">
         <input name="images" defaultValue={imagesValue} className={inputClass} />
       </Field>

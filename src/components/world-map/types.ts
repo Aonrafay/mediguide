@@ -13,14 +13,19 @@ export type MapFacility = {
   /** Exact coordinates when the DB has them (null = fall back to city centre). */
   lat: number | null;
   lng: number | null;
+  /** True when the logged-in patient has an appointment here. */
+  booked: boolean;
 };
 
 /** Facility pin drawn on the focused globe (spread around its city centre). */
 export type MapFacilityMarker = {
   id: string;
   name: string;
+  icon: string;
   lat: number;
   lng: number;
+  /** True when the logged-in patient has an appointment here. */
+  booked: boolean;
 };
 
 export type MapCity = {
@@ -65,4 +70,6 @@ export type WorldMapLabels = {
   distanceKm: string;
   /** Shown while the browser is still resolving the user's location. */
   distanceMeasuring: string;
+  /** Badge for facilities the patient already has a booking at. */
+  booked: string;
 };

@@ -193,6 +193,8 @@ export async function saveFacility(formData: FormData) {
   const phone = optStr(formData, "phone");
   const email = optStr(formData, "email");
   const mapUrl = optStr(formData, "mapUrl");
+  const lat = num(formData, "lat");
+  const lng = num(formData, "lng");
   const images = str(formData, "images")
     .split(",")
     .map((url) => url.trim())
@@ -201,6 +203,11 @@ export async function saveFacility(formData: FormData) {
   await run("/admin/facilities", async () => {
     if (!name || !cityId || !typeId || !address)
       return "Name, city, type and address are required.";
+    if ((lat == null) !== (lng == null))
+      return "Provide both latitude and longitude, or leave both empty.";
+    if (lat != null && (lat < -90 || lat > 90)) return "Latitude must be between -90 and 90.";
+    if (lng != null && (lng < -180 || lng > 180))
+      return "Longitude must be between -180 and 180.";
     if (scope.type === "COUNTRY" && !(await cityInScope(scope, cityId)))
       return "You can only add facilities in your own country's cities.";    if (id && !(await facilityInScope(scope, id)))
       return "This facility belongs to another country.";
@@ -213,6 +220,8 @@ export async function saveFacility(formData: FormData) {
       phone,
       email,
       mapUrl,
+      lat,
+      lng,
       images: JSON.stringify(images),
     };
     if (id) await db.facility.update({ where: { id }, data });

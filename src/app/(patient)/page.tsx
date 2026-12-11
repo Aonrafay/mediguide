@@ -5,6 +5,7 @@ import WorldMapSection from "@/components/world-map/WorldMapSection";
 import type { MapCountry } from "@/components/world-map/types";
 import { CITY_GEO, COUNTRY_GEO } from "@/lib/geo";
 import { db } from "@/lib/db";
+import { getSession } from "@/lib/auth";
 import { flagEmoji, slugify } from "@/lib/slugs";
 import { getI18n, loadContentTranslator } from "@/lib/i18n/server";
 
@@ -107,6 +108,19 @@ export default async function HomePage() {
     },
   });
 
+  // Facilities the logged-in patient already has an appointment at — those
+  // render in a different colour on the map ("booked" state).
+  const session = await getSession();
+  const bookedFacilityIds = new Set<string>();
+  if (session?.role === "PATIENT") {
+    const bookings = await db.appointment.findMany({
+      where: { patientId: session.userId },
+      select: { facilityId: true },
+      distinct: ["facilityId"],
+    });
+    for (const booking of bookings) bookedFacilityIds.add(booking.facilityId);
+  }
+
   const worldCountries: MapCountry[] = mapCountries
     .filter((country) => COUNTRY_GEO[country.code])
     .map((country) => {
@@ -126,6 +140,7 @@ export default async function HomePage() {
             doctorsLabel: t("home.mapNDoctors", { n: facility._count.doctors }),
             lat: facility.lat,
             lng: facility.lng,
+            booked: bookedFacilityIds.has(facility.id),
           })),
         }));
 
@@ -248,6 +263,7 @@ export default async function HomePage() {
             viewCity: t("home.mapViewCity"),
             distanceKm: t("home.mapDistanceKm"),
             distanceMeasuring: t("home.mapDistanceMeasuring"),
+            booked: t("home.mapBooked"),
           }}
         />
       )}

@@ -161,6 +161,11 @@ export default function MapPanel({
                   <span className="min-w-0">
                     <span className="block truncate font-semibold">{entry.name}</span>
                     <span className="block text-xs text-navy/55">{entry.doctorsLabel}</span>
+                    {entry.booked && (
+                      <span className="mt-0.5 inline-block rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-semibold text-green-700">
+                        ✅ {labels.booked}
+                      </span>
+                    )}
                     {facilityDistances[entry.id] && (
                       <span className="block text-xs font-medium text-teal">
                         📍 {facilityDistances[entry.id]}
